@@ -173,13 +173,13 @@ of the app (English, فارسی, Türkçe).
 
 | No | Name | Language | Size | Memory | Notes |
 |---|---|---|---|---|---|
-| 1 | Persian givia turbo | Persian | 3.2 GB download → 0.9 GB | 2 GB | most accurate for Persian |
+| 1 | Persian givia turbo | Persian | 1.6 GB download → 0.9 GB | 2 GB | most accurate for Persian (v6) |
 | 2 | Persian Gholizadeh turbo | Persian | 3.2 GB → 0.9 GB | 2 GB | a second opinion |
 | 3 | English TheWhisper turbo | English | 3.2 GB → 0.9 GB | 2 GB | most accurate for English |
 | 4 | English Parakeet v3 | English | 0.7 GB | 1.5 GB | very fast |
-| 5 | Turkish Whisper large-v3 | Turkish | 3.1 GB → 1.6 GB | 2.5 GB | most accurate for Turkish |
+| 5 | Turkish TurkMedSTT large-v3 | Turkish | 3.1 GB → 1.6 GB | 2.5 GB | most accurate for Turkish |
 | 6 | Turkish Whisper turbo | Turkish | 0.9 GB | 1.5 GB | faster |
-| 7 | Hy-MT3 7B | translation | 5.2 GB | 6.5 GB | best translation |
+| 7 | Hy-MT3 7B | translation | 5.1 GB | 6.5 GB | best translation |
 | 8 | Hy-MT3 1.8B | translation | 1.9 GB | 2.5 GB | lighter translation |
 
 “Memory” is graphics memory when the graphics card is used, otherwise normal memory.
@@ -299,7 +299,7 @@ try the other Persian model.
 
 ## Building from source
 
-Requirements: .NET 8 SDK, Python 3 with Pillow.
+Requirements: .NET 10 SDK, Python 3 with Pillow.
 
 ```bash
 python3 tools/make_assets.py          # vocabulary, icons and fonts (downloaded and checked)
@@ -335,7 +335,7 @@ WhisperX Lite is released under the [MIT licence](LICENSE). It stands on these p
 | [OpenAI Whisper](https://github.com/openai/whisper) | model design, tokenizer | MIT |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | speech detector | MIT |
 | [Hy-MT3](https://huggingface.co/tencent) | translation models | see the model page |
-| Speech models (givia, MohammadGholizadeh, TheStageAI, NVIDIA Parakeet) | speech recognition | see each model page |
+| Speech models (givia, MohammadGholizadeh, TheStageAI, TurkMedSTT, NVIDIA Parakeet) | speech recognition | see each model page |
 | [FFmpeg](https://ffmpeg.org) | reading audio and video | LGPL/GPL (downloaded separately) |
 | [Avalonia](https://avaloniaui.net) | user interface | MIT |
 | [Vazirmatn](https://github.com/rastikerdar/vazirmatn) | Persian font | OFL 1.1 |

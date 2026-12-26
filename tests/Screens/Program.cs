@@ -19,6 +19,7 @@ namespace Screens
         public static AppBuilder BuildAvaloniaApp() =>
             AppBuilder.Configure<App>()
                 .UseSkia()
+                .UseHarfBuzz()
                 .WithInterFont()
                 .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
@@ -34,9 +35,9 @@ namespace Screens
                 var looks = new (string name, string lang, int theme, int accent, bool log)[]
                 {
                     ("main-en-light", "en", 1, 0, false),
-                    ("main-en-dark", "en", 2, 4, true),
-                    ("main-fa-light", "fa", 1, 6, false),
-                    ("main-tr-dark", "tr", 2, 1, false),
+                    ("main-en-dark", "en", 2, 0, true),
+                    ("main-fa-light", "fa", 1, 1, false),
+                    ("main-tr-dark", "tr", 2, 2, false),
                     ("empty-en-light", "en", 1, 0, false),
                 };
                 foreach (var look in looks)
@@ -47,7 +48,7 @@ namespace Screens
                         {
                             var w = new MainWindow(new string[0], fake, true) { Width = 1100, Height = 700 };
                             w.SetDemoModels(
-                                new[] { "Persian givia turbo", "Persian Gholizadeh turbo", "English TheWhisper turbo", "English Parakeet v3", "Turkish Whisper large-v3" },
+                                new[] { "Persian givia turbo", "Persian Gholizadeh turbo", "English TheWhisper turbo", "English Parakeet v3", "Turkish TurkMedSTT large-v3" },
                                 new[] { "Hy-MT3 7B", "Hy-MT3 1.8B" });
                             if (!look.name.StartsWith("empty"))
                             {

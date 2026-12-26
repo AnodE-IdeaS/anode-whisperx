@@ -1,5 +1,7 @@
-// The main window: the queue on the left, the choices on the right, the
-// activity log underneath when it is open, and a status line at the bottom.
+// The main window, styled with F-UI's mineral matte shell:
+// a floating grouped sidebar on the start edge (brand header, settings, footer)
+// and a calm main workspace with a borderless toolbar, flat hairline-bordered
+// queue card with pill status chips, optional activity log card, and status bar.
 
 using System;
 using System.Collections.Generic;
@@ -15,7 +17,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -48,19 +49,35 @@ namespace WhisperLite.App
         ListBox queueList;
         Panel emptyPanel;
         TextBlock queueSub, statusTitle, statusDetail, modelCaption;
+        Border statusDot, logCard;
         ProgressBar statusBar;
-        Button startButton;
+        Button startButton, logToggleButton;
         TextBox logBox;
-        Border logCard;
         ComboBox modelBox, translatorBox, saveBox;
         readonly System.Text.StringBuilder logText = new System.Text.StringBuilder();
         string statusT = "", statusD = "";
         int statusMode;
 
         static readonly string[] LanguageOrder = { "Persian", "English", "Turkish" };
-        public static readonly Color[] Accents = {
-            Color.Parse("#0A84FF"), Color.Parse("#BF5AF2"), Color.Parse("#FF375F"), Color.Parse("#FF453A"),
-            Color.Parse("#FF9F0A"), Color.Parse("#FFD60A"), Color.Parse("#30D158"), Color.Parse("#8E8E93") };
+
+        // Exact F-UI 5 muted accent pairs: [light, dark]
+        public static readonly (Color Light, Color Dark)[] Accents = {
+            (Color.Parse("#4C7A8C"), Color.Parse("#7FA6B5")), // slate
+            (Color.Parse("#667F63"), Color.Parse("#97B293")), // sage
+            (Color.Parse("#9C6B54"), Color.Parse("#C79C86")), // clay
+            (Color.Parse("#7A6690"), Color.Parse("#AA97BD")), // plum
+            (Color.Parse("#55595E"), Color.Parse("#AEB2B6")), // graphite
+        };
+        static readonly string[] AccentKeys = { "accent_slate", "accent_sage", "accent_clay", "accent_plum", "accent_graphite" };
+
+        static string AppVersion
+        {
+            get
+            {
+                var v = typeof(MainWindow).Assembly.GetName().Version;
+                return v != null ? $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}" : "2.1.0";
+            }
+        }
 
         string T(string key) => Strings.Get(UiLang, key);
         string T(string key, params object[] a) => string.Format(Strings.Get(UiLang, key), a);
@@ -75,10 +92,10 @@ namespace WhisperLite.App
             engine = new Engine(AppDir);
             engine.Log = s => AddLogSafe(s);
             Title = "WhisperX Lite";
-            Width = 1100;
+            Width = 1120;
             Height = 700;
-            MinWidth = 760;
-            MinHeight = 480;
+            MinWidth = 820;
+            MinHeight = 520;
             try { Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://WhisperXLite/Assets/icon.png"))); } catch { }
             LoadSettings();
             RefreshModels();
@@ -88,11 +105,13 @@ namespace WhisperLite.App
             DragDrop.SetAllowDrop(this, true);
             AddHandler(DragDrop.DragOverEvent, (s, e) =>
             {
-                e.DragEffects = e.Data.Contains(DataFormats.Files) ? DragDropEffects.Copy : DragDropEffects.None;
+                e.DragEffects = e.DataTransfer != null && e.DataTransfer.Contains(DataFormat.File)
+                    ? DragDropEffects.Copy
+                    : DragDropEffects.None;
             });
             AddHandler(DragDrop.DropEvent, (s, e) =>
             {
-                var files = e.Data.GetFiles();
+                var files = e.DataTransfer?.TryGetFiles();
                 if (files != null) AddFiles(files.Select(f => f.TryGetLocalPath()).Where(p => p != null));
             });
             Activated += (s, e) => { if (worker == null && !demo) { RefreshModels(); RefreshInspector(); } };
@@ -218,34 +237,35 @@ namespace WhisperLite.App
             if (UiLang == "fa") FontFamily = new FontFamily("avares://WhisperXLite/Assets/Fonts#Vazirmatn, fonts:Inter#Inter");
 
             this.Bind(BackgroundProperty, this.GetResourceObservable("AppBackground"));
-            var root = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto"), Margin = new Thickness(0) };
-            root.Children.Add(Toolbar());
-            var body = new Grid { ColumnDefinitions = new ColumnDefinitions("*,330"), Margin = new Thickness(14, 0, 14, 8) };
-            Grid.SetRow(body, 1);
-            var queueCard = QueuePanel();
-            body.Children.Add(queueCard);
-            var inspector = Inspector();
-            Grid.SetColumn(inspector, 1);
-            body.Children.Add(inspector);
-            root.Children.Add(body);
 
-            logBox = new TextBox
-            {
-                IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-                FontFamily = new FontFamily("Cascadia Mono, Consolas, Menlo, SF Mono, DejaVu Sans Mono, monospace"),
-                FontSize = 12, BorderThickness = new Thickness(0), Background = Brushes.Transparent,
-                FlowDirection = FlowDirection.LeftToRight, Text = logText.ToString(),
-            };
-            logCard = new Border
-            {
-                Child = logBox, Height = 170, Margin = new Thickness(14, 0, 14, 8), Padding = new Thickness(6),
-                CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), IsVisible = logVisible,
-            };
-            Card(logCard);
+            // F-UI shell: floating sidebar on the start edge + main workspace on the end edge
+            var shell = new Grid { ColumnDefinitions = new ColumnDefinitions("316,*") };
+
+            var sidebar = Sidebar();
+            Grid.SetColumn(sidebar, 0);
+            shell.Children.Add(sidebar);
+
+            var main = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto"), Margin = new Thickness(8, 10, 12, 10) };
+            var bar = Toolbar();
+            Grid.SetRow(bar, 0);
+            main.Children.Add(bar);
+
+            var queueCard = QueuePanel();
+            Grid.SetRow(queueCard, 1);
+            main.Children.Add(queueCard);
+
+            logCard = LogPanel();
             Grid.SetRow(logCard, 2);
-            root.Children.Add(logCard);
-            root.Children.Add(StatusBar());
-            Content = root;
+            main.Children.Add(logCard);
+
+            var footer = StatusBar();
+            Grid.SetRow(footer, 3);
+            main.Children.Add(footer);
+
+            Grid.SetColumn(main, 1);
+            shell.Children.Add(main);
+
+            Content = shell;
             if (statusT.Length > 0) Note(statusT, statusD, statusMode);
             RefreshAll();
         }
@@ -277,6 +297,7 @@ namespace WhisperLite.App
             }
         }
 
+        const string GBrand = "M4 10h2v4H4zm4-3h2v10H8zm4-3h2v16h-2zm4 3h2v10h-2zm4 3h2v4h-2z";
         const string GPlus = "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z";
         const string GFolder = "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z";
         const string GTrash = "M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z";
@@ -285,105 +306,305 @@ namespace WhisperLite.App
         const string GLook = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zm0 2v14a7 7 0 0 1 0-14z";
         const string GPlay = "M8 5v14l11-7z";
         const string GStop = "M7 7h10v10H7z";
+        const string GDownload = "M12 3v10.2l3.6-3.6 1.4 1.4L12 16 7 11l1.4-1.4 3.6 3.6V3h0zM5 18h14v2H5z";
+        const string GMedia = "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 4v6l5-3z";
 
         Button ToolButton(string geometry, string tip, Action click)
         {
-            var b = new Button { Content = Glyph(geometry), Padding = new Thickness(9, 7), Margin = new Thickness(2, 0) };
-            b.Classes.Add("tool");
+            var b = new Button { Content = Glyph(geometry, 16) };
+            b.Classes.Add("fui-icon");
             ToolTip.SetTip(b, tip);
             b.Click += (s, e) => click();
             return b;
         }
 
+        // ------------------------------------------------------------------ floating F-UI sidebar
+
+        StackPanel inspectorStack;
+
+        Control Sidebar()
+        {
+            var shell = new Border
+            {
+                Margin = new Thickness(10, 10, 4, 10),
+                CornerRadius = new CornerRadius(16),
+                BorderThickness = new Thickness(1),
+                ClipToBounds = true,
+            };
+            shell.Bind(Border.BackgroundProperty, shell.GetResourceObservable("SidebarBackground"));
+            shell.Bind(Border.BorderBrushProperty, shell.GetResourceObservable("CardBorder"));
+            shell.Bind(Border.BoxShadowProperty, shell.GetResourceObservable("SidebarShadow"));
+
+            var grid = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
+
+            // 1. .fui-brand header
+            var brand = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("Auto,*"),
+                Margin = new Thickness(14, 14, 14, 8),
+            };
+            var badge = new Border
+            {
+                Width = 30, Height = 30,
+                CornerRadius = new CornerRadius(8),
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 10, 0),
+            };
+            badge.Bind(Border.BackgroundProperty, badge.GetResourceObservable("AccentBrush"));
+            var brandGlyph = Glyph(GBrand, 17);
+            brandGlyph.Bind(PathIcon.ForegroundProperty, brandGlyph.GetResourceObservable("AccentOnBrush"));
+            badge.Child = brandGlyph;
+            brand.Children.Add(badge);
+
+            var brandText = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 0 };
+            brandText.Children.Add(new TextBlock
+            {
+                Text = "WhisperX Lite",
+                FontSize = 15,
+                FontWeight = FontWeight.SemiBold,
+            });
+            var tag = new TextBlock { Text = T("tagline"), FontSize = 11.5 };
+            tag.Bind(TextBlock.ForegroundProperty, tag.GetResourceObservable("InkTertiary"));
+            brandText.Children.Add(tag);
+            Grid.SetColumn(brandText, 1);
+            brand.Children.Add(brandText);
+            Grid.SetRow(brand, 0);
+            grid.Children.Add(brand);
+
+            // 2. Scrollable grouped inspector sections
+            inspectorStack = new StackPanel { Spacing = 3, Margin = new Thickness(14, 0, 14, 8) };
+            var scroll = new ScrollViewer
+            {
+                Content = inspectorStack,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            };
+            Grid.SetRow(scroll, 1);
+            grid.Children.Add(scroll);
+            FillInspector();
+
+            // 3. .fui-sidefoot footer
+            var foot = new Border
+            {
+                BorderThickness = new Thickness(0, 1, 0, 0),
+                Padding = new Thickness(10, 8, 10, 10),
+            };
+            foot.Bind(Border.BorderBrushProperty, foot.GetResourceObservable("CardBorder"));
+            var footStack = new StackPanel { Spacing = 8 };
+
+            var moreIcon = Glyph(GDownload, 15);
+            moreIcon.Bind(PathIcon.ForegroundProperty, moreIcon.GetResourceObservable("AccentBrush"));
+            var moreBtn = new Button
+            {
+                Content = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    Spacing = 8,
+                    Children =
+                    {
+                        moreIcon,
+                        new TextBlock { Text = T("add_models"), VerticalAlignment = VerticalAlignment.Center },
+                    }
+                }
+            };
+            moreBtn.Classes.Add("fui-sidebtn");
+            moreBtn.Click += (s, e) => RunInstaller();
+            ToolTip.SetTip(moreBtn, T("tip_add_models"));
+            footStack.Children.Add(moreBtn);
+
+            var meta = new DockPanel { Margin = new Thickness(6, 0, 6, 0), LastChildFill = false };
+            var verStack = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
+            var dot = new Border { Width = 7, Height = 7, CornerRadius = new CornerRadius(3.5), VerticalAlignment = VerticalAlignment.Center };
+            dot.Bind(Border.BackgroundProperty, dot.GetResourceObservable("SuccessBrush"));
+            verStack.Children.Add(dot);
+            var verText = new TextBlock { Text = "WhisperX Lite " + AppVersion, FontSize = 11.5 };
+            verText.Bind(TextBlock.ForegroundProperty, verText.GetResourceObservable("InkTertiary"));
+            verStack.Children.Add(verText);
+            DockPanel.SetDock(verStack, Dock.Left);
+            meta.Children.Add(verStack);
+            footStack.Children.Add(meta);
+
+            foot.Child = footStack;
+            Grid.SetRow(foot, 2);
+            grid.Children.Add(foot);
+
+            shell.Child = grid;
+            return shell;
+        }
+
+        // ------------------------------------------------------------------ toolbar (.fui-toolbar)
+
         Control Toolbar()
         {
-            var bar = new DockPanel { Margin = new Thickness(16, 12, 14, 10), LastChildFill = false };
-            var title = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center };
-            try
-            {
-                title.Children.Add(new Image
-                {
-                    Source = new Avalonia.Media.Imaging.Bitmap(Avalonia.Platform.AssetLoader.Open(new Uri("avares://WhisperXLite/Assets/icon.png"))),
-                    Width = 26, Height = 26,
-                });
-            }
-            catch { }
-            title.Children.Add(new TextBlock { Text = "WhisperX Lite", FontSize = 19, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center });
-            DockPanel.SetDock(title, Dock.Left);
-            bar.Children.Add(title);
+            var bar = new DockPanel { Margin = new Thickness(6, 2, 2, 12), LastChildFill = false };
 
-            startButton = new Button { Padding = new Thickness(16, 7), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-            startButton.Classes.Add("accent");
+            var titleWrap = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center };
+            titleWrap.Children.Add(new TextBlock
+            {
+                Text = T("queue"),
+                FontSize = 20,
+                FontWeight = FontWeight.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center,
+            });
+            var countChip = new Border
+            {
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(9, 3),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            countChip.Bind(Border.BackgroundProperty, countChip.GetResourceObservable("HoverFill"));
+            queueSub = new TextBlock { FontSize = 11.5, FontWeight = FontWeight.SemiBold };
+            queueSub.Bind(TextBlock.ForegroundProperty, queueSub.GetResourceObservable("InkSecondary"));
+            countChip.Child = queueSub;
+            titleWrap.Children.Add(countChip);
+            DockPanel.SetDock(titleWrap, Dock.Left);
+            bar.Children.Add(titleWrap);
+
+            startButton = new Button { Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            startButton.Classes.Add("fui-primary");
             startButton.Click += (s, e) => { if (worker == null) StartQueue(); else StopQueue(); };
             DockPanel.SetDock(startButton, Dock.Right);
             bar.Children.Add(startButton);
 
-            var tools = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            var sep = new Border { Width = 1, Height = 18, Margin = new Thickness(6, 0, 2, 0), VerticalAlignment = VerticalAlignment.Center };
+            sep.Bind(Border.BackgroundProperty, sep.GetResourceObservable("CardBorder"));
+            DockPanel.SetDock(sep, Dock.Right);
+            bar.Children.Add(sep);
+
+            var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
             tools.Children.Add(ToolButton(GPlus, T("tip_add") + "  (" + (Platform.Mac ? "⌘O" : "Ctrl+O") + ")", () => _ = PickFiles()));
             tools.Children.Add(ToolButton(GFolder, T("tip_folder"), () => _ = PickFolder()));
             tools.Children.Add(ToolButton(GTrash, T("tip_remove") + "  (Delete)", RemoveSelected));
             tools.Children.Add(ToolButton(GDone, T("tip_clear"), ClearFinished));
-            tools.Children.Add(ToolButton(GList, T("tip_log"), ToggleLog));
+            logToggleButton = ToolButton(GList, T("tip_log"), ToggleLog);
+            if (logVisible) logToggleButton.Classes.Add("active");
+            tools.Children.Add(logToggleButton);
             var look = ToolButton(GLook, T("tip_look"), () => { });
             look.Flyout = new Flyout { Content = AppearancePanel(), Placement = PlacementMode.BottomEdgeAlignedRight };
             tools.Children.Add(look);
             DockPanel.SetDock(tools, Dock.Right);
             bar.Children.Add(tools);
+
             return bar;
         }
 
+        // ------------------------------------------------------------------ queue card
+
         Control QueuePanel()
         {
-            var card = new Border { CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 12, 0), Padding = new Thickness(4) };
+            var card = new Border { CornerRadius = new CornerRadius(12), BorderThickness = new Thickness(1), ClipToBounds = true };
             Card(card);
-            var grid = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
-            var head = new StackPanel { Margin = new Thickness(14, 10, 14, 6) };
-            head.Children.Add(new TextBlock { Text = T("queue"), FontSize = 17, FontWeight = FontWeight.SemiBold });
-            queueSub = new TextBlock { Opacity = 0.65, FontSize = 12.5 };
-            head.Children.Add(queueSub);
-            grid.Children.Add(head);
 
             queueList = new ListBox
             {
-                ItemsSource = jobs, SelectionMode = SelectionMode.Multiple, Background = Brushes.Transparent,
+                ItemsSource = jobs,
+                SelectionMode = SelectionMode.Multiple,
+                Background = Brushes.Transparent,
+                Padding = new Thickness(0),
                 ItemTemplate = new FuncDataTemplate<Job>((j, _) => new JobRow(j, this), false),
             };
             queueList.DoubleTapped += (s, e) => { var j = queueList.SelectedItem as Job; if (j != null) Reveal(j); };
+
             var stack = new Panel();
             stack.Children.Add(queueList);
+
             emptyPanel = new StackPanel
             {
-                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Spacing = 10,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Spacing = 10,
             };
-            emptyPanel.Children.Add(new PathIcon { Data = StreamGeometry.Parse("M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 4v6l5-3z"),
-                                                   Width = 46, Height = 46, Opacity = 0.35 });
-            emptyPanel.Children.Add(new TextBlock { Text = T("empty_title"), FontSize = 16, FontWeight = FontWeight.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
-            emptyPanel.Children.Add(new TextBlock { Text = T("empty_sub"), Opacity = 0.6, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, MaxWidth = 340 });
-            var add = new Button { Content = T("add_files"), HorizontalAlignment = HorizontalAlignment.Center, Padding = new Thickness(16, 7), Margin = new Thickness(0, 6, 0, 0) };
-            add.Classes.Add("accent");
+            var iconBadge = new Border
+            {
+                Width = 52, Height = 52,
+                CornerRadius = new CornerRadius(14),
+                HorizontalAlignment = HorizontalAlignment.Center,
+            };
+            iconBadge.Bind(Border.BackgroundProperty, iconBadge.GetResourceObservable("AccentSoftBrush"));
+            var mediaIcon = Glyph(GMedia, 24);
+            mediaIcon.Bind(PathIcon.ForegroundProperty, mediaIcon.GetResourceObservable("AccentBrush"));
+            iconBadge.Child = mediaIcon;
+            emptyPanel.Children.Add(iconBadge);
+
+            emptyPanel.Children.Add(new TextBlock
+            {
+                Text = T("empty_title"),
+                FontSize = 15,
+                FontWeight = FontWeight.SemiBold,
+                HorizontalAlignment = HorizontalAlignment.Center,
+            });
+            var emptySub = new TextBlock
+            {
+                Text = T("empty_sub"),
+                FontSize = 13,
+                TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                MaxWidth = 360,
+            };
+            emptySub.Bind(TextBlock.ForegroundProperty, emptySub.GetResourceObservable("InkSecondary"));
+            emptyPanel.Children.Add(emptySub);
+
+            var add = new Button
+            {
+                Content = T("add_files"),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 6, 0, 0),
+            };
+            add.Classes.Add("fui-primary");
             add.Click += (s, e) => _ = PickFiles();
             emptyPanel.Children.Add(add);
+
             stack.Children.Add(emptyPanel);
-            Grid.SetRow(stack, 1);
-            grid.Children.Add(stack);
-            card.Child = grid;
+            card.Child = stack;
             jobs.CollectionChanged += (s, e) => RefreshAll();
             return card;
         }
 
-        // ------------------------------------------------------------------ inspector
-
-        StackPanel inspectorStack;
-
-        Control Inspector()
+        Border LogPanel()
         {
-            inspectorStack = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 6, 0) };
-            var scroll = new ScrollViewer { Content = inspectorStack, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
-            var card = new Border { CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(1), Padding = new Thickness(14, 8, 8, 12), Child = scroll };
+            var card = new Border
+            {
+                Height = 164,
+                Margin = new Thickness(0, 10, 0, 0),
+                CornerRadius = new CornerRadius(12),
+                BorderThickness = new Thickness(1),
+                IsVisible = logVisible,
+                ClipToBounds = true,
+            };
             Card(card);
-            FillInspector();
+
+            var grid = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
+            var head = new Border
+            {
+                BorderThickness = new Thickness(0, 0, 0, 1),
+                Padding = new Thickness(12, 6),
+            };
+            head.Bind(Border.BorderBrushProperty, head.GetResourceObservable("CardBorder"));
+            var title = new TextBlock { Text = T("log_title"), FontSize = 12, FontWeight = FontWeight.SemiBold };
+            title.Bind(TextBlock.ForegroundProperty, title.GetResourceObservable("InkSecondary"));
+            head.Child = title;
+            grid.Children.Add(head);
+
+            logBox = new TextBox
+            {
+                IsReadOnly = true,
+                AcceptsReturn = true,
+                TextWrapping = TextWrapping.Wrap,
+                FontFamily = new FontFamily("Cascadia Mono, Consolas, Menlo, SF Mono, DejaVu Sans Mono, monospace"),
+                FontSize = 12,
+                BorderThickness = new Thickness(0),
+                Background = Brushes.Transparent,
+                Padding = new Thickness(12, 8),
+                FlowDirection = FlowDirection.LeftToRight,
+                Text = logText.ToString(),
+            };
+            Grid.SetRow(logBox, 1);
+            grid.Children.Add(logBox);
+            card.Child = grid;
             return card;
         }
+
+        // ------------------------------------------------------------------ inspector inside sidebar
 
         void RefreshInspector()
         {
@@ -392,13 +613,30 @@ namespace WhisperLite.App
             RefreshAll();
         }
 
-        static TextBlock Header(string text) =>
-            new TextBlock { Text = text, FontSize = 12, FontWeight = FontWeight.SemiBold, Opacity = 0.6, Margin = new Thickness(0, 12, 0, 4) };
+        static TextBlock Header(string text, bool first = false)
+        {
+            var t = new TextBlock
+            {
+                Text = text,
+                FontSize = 11.5,
+                FontWeight = FontWeight.SemiBold,
+                Margin = new Thickness(2, first ? 4 : 12, 2, 4),
+            };
+            t.Bind(TextBlock.ForegroundProperty, t.GetResourceObservable("InkTertiary"));
+            return t;
+        }
 
         static Control Row(string label, Control right, string tip = null)
         {
-            var g = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 2) };
-            var t = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+            var g = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(2, 2) };
+            var t = new TextBlock
+            {
+                Text = label,
+                FontSize = 12.5,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 8, 0),
+            };
             g.Children.Add(t);
             Grid.SetColumn(right, 1);
             right.VerticalAlignment = VerticalAlignment.Center;
@@ -409,7 +647,15 @@ namespace WhisperLite.App
 
         ToggleSwitch Switch(bool on, Action<bool> changed)
         {
-            var s = new ToggleSwitch { IsChecked = on, OnContent = "", OffContent = "", MinWidth = 0, Margin = new Thickness(0, -4) };
+            var s = new ToggleSwitch
+            {
+                IsChecked = on,
+                OnContent = "",
+                OffContent = "",
+                MinWidth = 0,
+                Padding = new Thickness(0),
+                Margin = new Thickness(0, -4),
+            };
             s.IsCheckedChanged += (o, e) => { changed(s.IsChecked == true); SaveSettings(); };
             return s;
         }
@@ -419,8 +665,8 @@ namespace WhisperLite.App
             var p = inspectorStack;
             p.Children.Clear();
 
-            // ---- model
-            p.Children.Add(Header(T("sec_model")));
+            // ---- speech model
+            p.Children.Add(Header(T("sec_model"), first: true));
             modelBox = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
             foreach (var n in models)
             {
@@ -435,12 +681,9 @@ namespace WhisperLite.App
             };
             ToolTip.SetTip(modelBox, T("tip_model"));
             p.Children.Add(modelBox);
-            modelCaption = new TextBlock { Opacity = 0.6, FontSize = 12, Margin = new Thickness(2, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
+            modelCaption = new TextBlock { FontSize = 11.5, Margin = new Thickness(2, 3, 2, 0), TextWrapping = TextWrapping.Wrap };
+            modelCaption.Bind(TextBlock.ForegroundProperty, modelCaption.GetResourceObservable("InkSecondary"));
             p.Children.Add(modelCaption);
-            var more = new Button { Content = T("add_models"), Margin = new Thickness(0, 6, 0, 0), Padding = new Thickness(10, 4), FontSize = 12.5 };
-            more.Click += (s, e) => RunInstaller();
-            ToolTip.SetTip(more, T("tip_add_models"));
-            p.Children.Add(more);
 
             // ---- subtitles
             p.Children.Add(Header(T("sec_subs")));
@@ -450,13 +693,14 @@ namespace WhisperLite.App
             for (int i = 0; i < 3; i++)
             {
                 double v = values[i];
-                var b = new ToggleButton { Content = names[i], IsChecked = Math.Abs(maxPiece - v) < 0.1, Padding = new Thickness(10, 4), FontSize = 12.5 };
+                var b = new ToggleButton { Content = names[i], IsChecked = Math.Abs(maxPiece - v) < 0.1 };
+                b.Classes.Add("fui-seg");
                 b.Click += (s, e) => { maxPiece = v; SaveSettings(); FillInspector(); };
                 lengths.Children.Add(b);
             }
             p.Children.Add(Row(T("length"), lengths, T("tip_length")));
 
-            saveBox = new ComboBox { MinWidth = 150, MaxWidth = 190 };
+            saveBox = new ComboBox { MinWidth = 148, MaxWidth = 176 };
             saveBox.Items.Add(new ComboBoxItem { Content = T("save_next"), Tag = "" });
             if (outFolder.Length > 0) saveBox.Items.Add(new ComboBoxItem { Content = Path.GetFileName(outFolder.TrimEnd('/', '\\')), Tag = outFolder });
             saveBox.Items.Add(new ComboBoxItem { Content = T("save_choose"), Tag = "?" });
@@ -483,13 +727,19 @@ namespace WhisperLite.App
             foreach (var code in Lang.Codes)
             {
                 string c = code;
-                var b = new ToggleButton { Content = T("lang_" + c), IsChecked = translateTo.Contains(c), Padding = new Thickness(10, 4), Margin = new Thickness(0, 0, 4, 4), FontSize = 12.5 };
+                var b = new ToggleButton
+                {
+                    Content = T("lang_" + c),
+                    IsChecked = translateTo.Contains(c),
+                    Margin = new Thickness(0, 0, 4, 4),
+                };
+                b.Classes.Add("fui-seg");
                 b.Click += (s, e) => { if (b.IsChecked == true) translateTo.Add(c); else translateTo.Remove(c); SaveSettings(); RefreshAll(); };
                 langs.Children.Add(b);
             }
             ToolTip.SetTip(langs, T("tip_translate"));
             p.Children.Add(langs);
-            translatorBox = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 4, 0, 0) };
+            translatorBox = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 2, 0, 0) };
             foreach (var n in translators)
                 translatorBox.Items.Add(new ComboBoxItem { Content = n + "  ·  " + NoteText(n.StartsWith("Hy-MT3 7B") ? "Most accurate" : n.StartsWith("Hy-MT3 1.8B") ? "Fastest" : ""), Tag = n });
             if (translators.Count == 0) translatorBox.Items.Add(new ComboBoxItem { Content = T("no_translator"), IsEnabled = false });
@@ -504,7 +754,8 @@ namespace WhisperLite.App
             // ---- options
             p.Children.Add(Header(T("sec_options")));
             var fixRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-            var edit = new Button { Content = T("edit_list"), Padding = new Thickness(8, 2), FontSize = 12 };
+            var edit = new Button { Content = T("edit_list"), Padding = new Thickness(8, 2), FontSize = 11.5 };
+            edit.Classes.Add("fui-ghost");
             edit.Click += (s, e) => EditWordList();
             fixRow.Children.Add(edit);
             fixRow.Children.Add(Switch(fixWords, v => fixWords = v));
@@ -541,15 +792,20 @@ namespace WhisperLite.App
 
         Control AppearancePanel()
         {
-            var p = new StackPanel { Spacing = 8, Width = 280, Margin = new Thickness(4) };
-            p.Children.Add(new TextBlock { Text = T("appearance"), FontWeight = FontWeight.SemiBold });
+            var p = new StackPanel { Spacing = 10, Width = 256 };
+
+            var lblApp = new TextBlock { Text = T("appearance"), FontSize = 12, FontWeight = FontWeight.SemiBold };
+            lblApp.Bind(TextBlock.ForegroundProperty, lblApp.GetResourceObservable("InkSecondary"));
+            p.Children.Add(lblApp);
+
             var theme = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
             var themes = new[] { T("theme_auto"), T("theme_light"), T("theme_dark") };
             var themeButtons = new List<ToggleButton>();
             for (int i = 0; i < 3; i++)
             {
                 int k = i;
-                var b = new ToggleButton { Content = themes[i], IsChecked = appearance == i, Padding = new Thickness(10, 4) };
+                var b = new ToggleButton { Content = themes[i], IsChecked = appearance == i };
+                b.Classes.Add("fui-seg");
                 b.Click += (s, e) =>
                 {
                     appearance = k;
@@ -561,33 +817,71 @@ namespace WhisperLite.App
                 theme.Children.Add(b);
             }
             p.Children.Add(theme);
-            p.Children.Add(new TextBlock { Text = T("accent"), Opacity = 0.7, FontSize = 12.5 });
-            var dots = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+
+            var div1 = new Border { Height = 1 };
+            div1.Bind(Border.BackgroundProperty, div1.GetResourceObservable("CardBorder"));
+            p.Children.Add(div1);
+
+            var lblAcc = new TextBlock { Text = T("accent"), FontSize = 12, FontWeight = FontWeight.SemiBold };
+            lblAcc.Bind(TextBlock.ForegroundProperty, lblAcc.GetResourceObservable("InkSecondary"));
+            p.Children.Add(lblAcc);
+
+            // F-UI 5 circular accent swatches (.fui-swatch)
+            var dots = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            var ringHolders = new List<Border>();
+            bool darkNow = ActualThemeVariant == ThemeVariant.Dark || appearance == 2;
             for (int i = 0; i < Accents.Length; i++)
             {
                 int k = i;
+                var swatchColor = darkNow ? Accents[i].Dark : Accents[i].Light;
+                var ring = new Border
+                {
+                    Width = 24, Height = 24,
+                    CornerRadius = new CornerRadius(12),
+                    Padding = new Thickness(2),
+                    BorderThickness = new Thickness(accent == i ? 2 : 0),
+                    BorderBrush = new SolidColorBrush(swatchColor),
+                };
                 var dot = new Button
                 {
-                    Width = 22, Height = 22, CornerRadius = new CornerRadius(11), Padding = new Thickness(0),
-                    Background = new SolidColorBrush(Accents[i]), BorderThickness = new Thickness(accent == i ? 3 : 0),
-                    BorderBrush = Brushes.White,
+                    Width = 18, Height = 18,
+                    MinWidth = 18, MinHeight = 18,
+                    CornerRadius = new CornerRadius(9),
+                    Padding = new Thickness(0),
+                    Background = new SolidColorBrush(swatchColor),
+                    BorderThickness = new Thickness(0),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
                 };
+                ToolTip.SetTip(dot, T(AccentKeys[i]));
                 dot.Click += (s, e) =>
                 {
                     accent = k;
-                    foreach (var c in dots.Children.OfType<Button>()) c.BorderThickness = new Thickness(c == dot ? 3 : 0);
+                    for (int j = 0; j < ringHolders.Count; j++)
+                        ringHolders[j].BorderThickness = new Thickness(j == k ? 2 : 0);
                     ApplyTheme();
                     SaveSettings();
                 };
-                dots.Children.Add(dot);
+                ring.Child = dot;
+                ringHolders.Add(ring);
+                dots.Children.Add(ring);
             }
             p.Children.Add(dots);
-            p.Children.Add(new TextBlock { Text = T("ui_language"), Opacity = 0.7, FontSize = 12.5 });
+
+            var div2 = new Border { Height = 1 };
+            div2.Bind(Border.BackgroundProperty, div2.GetResourceObservable("CardBorder"));
+            p.Children.Add(div2);
+
+            var lblLang = new TextBlock { Text = T("ui_language"), FontSize = 12, FontWeight = FontWeight.SemiBold };
+            lblLang.Bind(TextBlock.ForegroundProperty, lblLang.GetResourceObservable("InkSecondary"));
+            p.Children.Add(lblLang);
+
             var langs = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
             foreach (var l in Strings.Languages)
             {
                 string code = l;
-                var b = new ToggleButton { Content = Strings.Get(code, "self"), IsChecked = UiLang == code, Padding = new Thickness(10, 4) };
+                var b = new ToggleButton { Content = Strings.Get(code, "self"), IsChecked = UiLang == code };
+                b.Classes.Add("fui-seg");
                 b.Click += (s, e) => { UiLang = code; if (worker == null) statusT = ""; SaveSettings(); Build(); ApplyTheme(); };
                 langs.Children.Add(b);
             }
@@ -597,17 +891,46 @@ namespace WhisperLite.App
 
         Control StatusBar()
         {
-            var g = new Grid { ColumnDefinitions = new ColumnDefinitions("*,220"), Margin = new Thickness(18, 2, 18, 12) };
-            var texts = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center };
-            statusTitle = new TextBlock { FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 520 };
-            statusDetail = new TextBlock { Opacity = 0.65, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 420 };
+            var g = new Grid { ColumnDefinitions = new ColumnDefinitions("*,210"), Margin = new Thickness(6, 10, 4, 2) };
+            var texts = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Center };
+            statusDot = new Border
+            {
+                Width = 7, Height = 7,
+                CornerRadius = new CornerRadius(3.5),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            statusDot.Bind(Border.BackgroundProperty, statusDot.GetResourceObservable("SuccessBrush"));
+            statusTitle = new TextBlock
+            {
+                FontSize = 12.5,
+                FontWeight = FontWeight.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                MaxWidth = 460,
+            };
+            statusDetail = new TextBlock
+            {
+                FontSize = 12,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                MaxWidth = 380,
+            };
+            statusDetail.Bind(TextBlock.ForegroundProperty, statusDetail.GetResourceObservable("InkSecondary"));
+            texts.Children.Add(statusDot);
             texts.Children.Add(statusTitle);
             texts.Children.Add(statusDetail);
             g.Children.Add(texts);
-            statusBar = new ProgressBar { Minimum = 0, Maximum = 1, Height = 6, MinHeight = 6, VerticalAlignment = VerticalAlignment.Center, IsVisible = false, CornerRadius = new CornerRadius(3) };
+
+            statusBar = new ProgressBar
+            {
+                Minimum = 0, Maximum = 1,
+                Height = 4, MinHeight = 4,
+                VerticalAlignment = VerticalAlignment.Center,
+                IsVisible = false,
+                CornerRadius = new CornerRadius(2),
+            };
             Grid.SetColumn(statusBar, 1);
             g.Children.Add(statusBar);
-            Grid.SetRow(g, 3);
             return g;
         }
 
@@ -629,9 +952,11 @@ namespace WhisperLite.App
             if (statusTitle == null) return;
             statusTitle.Text = t;
             statusDetail.Text = d;
-            if (mode == 3) statusTitle.Foreground = new SolidColorBrush(Color.Parse("#E5484D"));
-            else if (mode == 2) statusTitle.Foreground = new SolidColorBrush(Color.Parse("#28A745"));
-            else statusTitle.ClearValue(TextBlock.ForegroundProperty);
+            string dotKey = mode == 3 ? "ErrorBrush" : mode == 2 ? "SuccessBrush" : mode == 1 ? "AccentBrush" : "SuccessBrush";
+            statusDot.Bind(Border.BackgroundProperty, statusDot.GetResourceObservable(dotKey));
+            if (mode == 3) statusTitle.Bind(TextBlock.ForegroundProperty, statusTitle.GetResourceObservable("ErrorBrush"));
+            else if (mode == 2) statusTitle.Bind(TextBlock.ForegroundProperty, statusTitle.GetResourceObservable("SuccessBrush"));
+            else statusTitle.Bind(TextBlock.ForegroundProperty, statusTitle.GetResourceObservable("InkPrimary"));
         }
 
         void RefreshAll()
@@ -642,10 +967,13 @@ namespace WhisperLite.App
             queueSub.Text = jobs.Count == 0 ? T("queue_empty") : T("queue_counts", jobs.Count, waiting, done) + (failed > 0 ? T("queue_failed", failed) : "");
             emptyPanel.IsVisible = jobs.Count == 0;
             bool running = worker != null;
+            var icon = Glyph(running ? GStop : GPlay, 13);
+            icon.Bind(PathIcon.ForegroundProperty, icon.GetResourceObservable("AccentOnBrush"));
             startButton.Content = new StackPanel
             {
-                Orientation = Orientation.Horizontal, Spacing = 6,
-                Children = { Glyph(running ? GStop : GPlay, 14), new TextBlock { Text = running ? T("stop") : T("start"), VerticalAlignment = VerticalAlignment.Center } },
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                Children = { icon, new TextBlock { Text = running ? T("stop") : T("start"), VerticalAlignment = VerticalAlignment.Center } },
             };
             startButton.IsEnabled = running || waiting > 0;
             var info = ModelInfo.Describe(model);
@@ -742,12 +1070,12 @@ namespace WhisperLite.App
         {
             UiLang = lang;
             appearance = theme;
-            accent = accentIndex;
+            accent = Math.Max(0, Math.Min(Accents.Length - 1, accentIndex));
             logVisible = showLog;
             statusT = "";
             if (showLog && logText.Length == 0)
             {
-                logText.Append("---- 2026-01-01 10:00  model: Persian givia turbo\n");
+                logText.Append("---- 2026-12-26 10:00  model: Persian givia turbo\n");
                 logText.Append("interview-part1.mp4\n  speech found: 41 pieces, 18:22 of 19:05\n  -> Done  ·  412 lines · 2m 41s\n");
                 logText.Append("interview-part2.mp4\n  speech found: 37 pieces, 16:58 of 17:40\n");
             }
@@ -801,6 +1129,11 @@ namespace WhisperLite.App
         {
             logVisible = !logVisible;
             logCard.IsVisible = logVisible;
+            if (logToggleButton != null)
+            {
+                if (logVisible) logToggleButton.Classes.Add("active");
+                else logToggleButton.Classes.Remove("active");
+            }
             SaveSettings();
         }
 
@@ -1015,7 +1348,6 @@ namespace WhisperLite.App
 
         string StageText(string text)
         {
-            // "Transcribing 3/40" -> localised words, same numbers
             foreach (var k in new[] { "Reading audio", "Finding speech", "Transcribing", "Saving", "Starting the translator", "Translating to" })
                 if (text.StartsWith(k))
                 {
@@ -1047,36 +1379,77 @@ namespace WhisperLite.App
         }
     }
 
-    // One row of the queue: a coloured state mark, the name, what is happening, and progress.
+    // One hairline-divided row of the queue with an F-UI pill status chip and progress bar.
     class JobRow : Border
     {
         readonly Job job;
         readonly MainWindow win;
-        readonly TextBlock name, detail;
+        readonly TextBlock name, detail, chipText;
+        readonly Border chip, chipDot;
         readonly ProgressBar bar;
-        readonly Border mark;
 
         public JobRow(Job j, MainWindow w)
         {
             job = j;
             win = w;
-            Padding = new Thickness(6, 6);
-            var g = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto") };
-            mark = new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(5), Margin = new Thickness(2, 5, 10, 0), VerticalAlignment = VerticalAlignment.Top };
-            Grid.SetRowSpan(mark, 3);
-            g.Children.Add(mark);
-            name = new TextBlock { FontWeight = FontWeight.Medium, TextTrimming = TextTrimming.CharacterEllipsis };
+            Padding = new Thickness(16, 11);
+            BorderThickness = new Thickness(0, 0, 0, 1);
+            this.Bind(BorderBrushProperty, this.GetResourceObservable("CardBorder"));
+
+            var g = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("*,Auto"),
+                RowDefinitions = new RowDefinitions("Auto,Auto,Auto"),
+            };
+
+            name = new TextBlock
+            {
+                FontSize = 13.5,
+                FontWeight = FontWeight.SemiBold,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Margin = new Thickness(0, 0, 12, 0),
+            };
             MainWindow.Bidi(name, j.Name, w.UiLang == "fa");
-            Grid.SetColumn(name, 1);
             g.Children.Add(name);
-            detail = new TextBlock { FontSize = 12, Opacity = 0.65, TextTrimming = TextTrimming.CharacterEllipsis };
-            Grid.SetColumn(detail, 1);
+
+            detail = new TextBlock
+            {
+                FontSize = 12,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Margin = new Thickness(0, 2, 12, 0),
+            };
+            detail.Bind(TextBlock.ForegroundProperty, detail.GetResourceObservable("InkSecondary"));
             Grid.SetRow(detail, 1);
             g.Children.Add(detail);
-            bar = new ProgressBar { Minimum = 0, Maximum = 1, Height = 3, MinHeight = 3, Margin = new Thickness(0, 4, 0, 0) };
-            Grid.SetColumn(bar, 1);
+
+            // F-UI semantic pill chip on the trailing edge
+            chip = new Border
+            {
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(9, 3),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            var chipInner = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
+            chipDot = new Border { Width = 6, Height = 6, CornerRadius = new CornerRadius(3), VerticalAlignment = VerticalAlignment.Center };
+            chipText = new TextBlock { FontSize = 11.5, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+            chipInner.Children.Add(chipDot);
+            chipInner.Children.Add(chipText);
+            chip.Child = chipInner;
+            Grid.SetColumn(chip, 1);
+            Grid.SetRowSpan(chip, 2);
+            g.Children.Add(chip);
+
+            bar = new ProgressBar
+            {
+                Minimum = 0, Maximum = 1,
+                Height = 3, MinHeight = 3,
+                CornerRadius = new CornerRadius(1.5),
+                Margin = new Thickness(0, 7, 0, 0),
+            };
             Grid.SetRow(bar, 2);
+            Grid.SetColumnSpan(bar, 2);
             g.Children.Add(bar);
+
             Child = g;
             ToolTip.SetTip(this, j.Path);
 
@@ -1115,18 +1488,37 @@ namespace WhisperLite.App
             MainWindow.Bidi(detail, d, win.UiLang == "fa");
             bar.Value = job.Progress;
             bar.IsVisible = job.State == JobState.Working;
-            string c;
+
+            string bgKey, fgKey, label;
             switch (job.State)
             {
-                case JobState.Working: c = "#0A84FF"; break;
-                case JobState.Done: c = "#30D158"; break;
-                case JobState.Skipped: c = "#8E8E93"; break;
-                case JobState.Failed: c = "#FF453A"; break;
-                default: c = job.Stopped ? "#FF9F0A" : "#C7C7CC"; break;
+                case JobState.Working:
+                    bgKey = "AccentSoftBrush"; fgKey = "AccentBrush";
+                    label = job.Progress > 0 ? ((int)(job.Progress * 100)) + "%" : win.Tr("status_working");
+                    break;
+                case JobState.Done:
+                    bgKey = "SuccessSoftBrush"; fgKey = "SuccessBrush";
+                    label = win.Tr("status_done");
+                    break;
+                case JobState.Skipped:
+                    bgKey = "HoverFill"; fgKey = "InkTertiary";
+                    label = win.Tr("skipped");
+                    break;
+                case JobState.Failed:
+                    bgKey = "ErrorSoftBrush"; fgKey = "ErrorBrush";
+                    label = win.Tr("status_failed");
+                    break;
+                default:
+                    if (job.Stopped) { bgKey = "WarningSoftBrush"; fgKey = "WarningBrush"; label = win.Tr("stopped"); }
+                    else { bgKey = "HoverFill"; fgKey = "InkSecondary"; label = win.Tr("waiting"); }
+                    break;
             }
-            mark.Background = new SolidColorBrush(Color.Parse(c));
-            detail.Foreground = job.State == JobState.Failed ? new SolidColorBrush(Color.Parse("#E5484D")) : null;
-            if (job.State != JobState.Failed) detail.ClearValue(TextBlock.ForegroundProperty);
+            chip.Bind(Border.BackgroundProperty, chip.GetResourceObservable(bgKey));
+            chipDot.Bind(Border.BackgroundProperty, chipDot.GetResourceObservable(fgKey));
+            chipText.Bind(TextBlock.ForegroundProperty, chipText.GetResourceObservable(fgKey));
+            chipText.Text = label;
+
+            detail.Bind(TextBlock.ForegroundProperty, detail.GetResourceObservable(job.State == JobState.Failed ? "ErrorBrush" : "InkSecondary"));
         }
     }
 }

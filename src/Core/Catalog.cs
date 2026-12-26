@@ -41,8 +41,9 @@ namespace WhisperLite
 
     public static class Catalog
     {
-        public const string WhisperTag = "b5454";          // whisper.cpp 1.9.5
-        public const string LlamaTag = "b12728";           // llama.cpp
+        public const string WhisperTag = "b5907";          // whisper.cpp 1.9.6
+        public const string LlamaTag = "b13721";           // llama.cpp
+        public const string LlamaTagMacX64 = "b13050";     // last llama.cpp release with macOS Intel build
         public const string Hf = "https://huggingface.co";
         public const string Repo = "rahaanet2025/whisperx-lite";   // engines for macOS and Linux are built here
         public const string EnginesRelease = "engines-" + WhisperTag;
@@ -55,7 +56,9 @@ namespace WhisperLite
         public static readonly List<CatalogModel> Models = new List<CatalogModel>
         {
             new CatalogModel { No = 1, Name = "Persian givia turbo", Language = "Persian", Short = "givia turbo", Note = "Most accurate",
-                Kind = ModelKind.HfWhisper, SizeGB = 3.2, MemoryGB = 2.0, Repo = "givia/whisper-large-v3-turbo-persian",
+                Kind = ModelKind.GgmlQ8, SizeGB = 1.6, MemoryGB = 2.0, MinBytes = 1400L << 20,
+                Repo = "givia/whisper-large-v3-turbo-persian",
+                Url = Hf + "/givia/whisper-large-v3-turbo-persian/resolve/main/ggml-persian-v3-turbo.bin",
                 OldNames = new[] { "givia-turbo", "whisper-fa-turbo" }, Pick = true },
             new CatalogModel { No = 2, Name = "Persian Gholizadeh turbo", Language = "Persian", Short = "Gholizadeh turbo", Note = "Second opinion",
                 Kind = ModelKind.HfWhisper, SizeGB = 3.2, MemoryGB = 2.0, Repo = "MohammadGholizadeh/whisper-large-v3-turbo-persian",
@@ -65,14 +68,14 @@ namespace WhisperLite
             new CatalogModel { No = 4, Name = "English Parakeet v3", Language = "English", Short = "Parakeet v3", Note = "Fastest",
                 Kind = ModelKind.Ggml, SizeGB = 0.7, MemoryGB = 1.5, MinBytes = 500L << 20,
                 Url = Hf + "/ggml-org/parakeet-GGUF/resolve/main/ggml-parakeet-tdt-0.6b-v3-q8_0.bin", Pick = true },
-            new CatalogModel { No = 5, Name = "Turkish Whisper large-v3", Language = "Turkish", Short = "Whisper large-v3", Note = "Most accurate",
-                Kind = ModelKind.GgmlQ8, SizeGB = 3.1, MemoryGB = 2.5, MinBytes = 2500L << 20,
-                Url = Hf + "/ggerganov/whisper.cpp/resolve/main/ggml-large-v3.bin", Pick = true },
+            new CatalogModel { No = 5, Name = "Turkish TurkMedSTT large-v3", Language = "Turkish", Short = "TurkMedSTT large-v3", Note = "Most accurate",
+                Kind = ModelKind.HfWhisper, SizeGB = 3.1, MemoryGB = 2.5,
+                Repo = "turkmedstt/whisper-large-v3-turkish-general", Pick = true },
             new CatalogModel { No = 6, Name = "Turkish Whisper turbo", Language = "Turkish", Short = "Whisper turbo", Note = "Faster",
                 Kind = ModelKind.Ggml, SizeGB = 0.9, MemoryGB = 1.5, MinBytes = 700L << 20,
                 Url = Hf + "/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q8_0.bin" },
             new CatalogModel { No = 7, Name = "Hy-MT3 7B", Language = "Translate", Short = "Hy-MT3 7B", Note = "Most accurate",
-                Kind = ModelKind.Gguf, SizeGB = 5.2, MemoryGB = 6.5, MinBytes = 4500L << 20,
+                Kind = ModelKind.Gguf, SizeGB = 5.1, MemoryGB = 6.5, MinBytes = 4500L << 20,
                 Url = Hf + "/tencent/Hy-MT3-7B-GGUF/resolve/main/Hy-MT3-7B-Q4_K_M.gguf", Pick = true },
             new CatalogModel { No = 8, Name = "Hy-MT3 1.8B", Language = "Translate", Short = "Hy-MT3 1.8B", Note = "Fastest",
                 Kind = ModelKind.Gguf, SizeGB = 1.9, MemoryGB = 2.5, MinBytes = 1500L << 20,

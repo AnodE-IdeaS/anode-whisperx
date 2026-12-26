@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 env:
-  WHISPER_TAG: b5454
+  WHISPER_TAG: b5907
 
 jobs:
   build:

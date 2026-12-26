@@ -67,7 +67,7 @@ jobs:
       - uses: actions/download-artifact@v6
         with: { name: res, path: res }
       - uses: actions/setup-dotnet@v5
-        with: { dotnet-version: "8.0.x" }
+        with: { dotnet-version: "10.0.x" }
 
       - name: Publish installer and app
         run: |
@@ -152,7 +152,7 @@ jobs:
       - uses: actions/download-artifact@v6
         with: { name: res, path: res }
       - uses: actions/setup-dotnet@v5
-        with: { dotnet-version: "8.0.x" }
+        with: { dotnet-version: "10.0.x" }
       - name: Screenshots
         run: |
           set -o pipefail

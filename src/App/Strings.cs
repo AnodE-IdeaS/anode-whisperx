@@ -27,6 +27,11 @@ namespace WhisperLite.App
             ["en"] = new Dictionary<string, string>
             {
                 ["self"] = "English",
+                ["tagline"] = "Offline subtitles",
+                ["log_title"] = "Activity log",
+                ["status_done"] = "Done", ["status_failed"] = "Failed", ["status_working"] = "Working",
+                ["accent_slate"] = "Slate", ["accent_sage"] = "Sage", ["accent_clay"] = "Clay",
+                ["accent_plum"] = "Plum", ["accent_graphite"] = "Graphite",
                 ["lang_en"] = "English", ["lang_fa"] = "Persian", ["lang_tr"] = "Turkish",
                 ["queue"] = "Queue",
                 ["queue_empty"] = "No files yet",
@@ -38,7 +43,7 @@ namespace WhisperLite.App
                 ["tip_add"] = "Add files", ["tip_folder"] = "Add a folder", ["tip_remove"] = "Remove selected",
                 ["tip_clear"] = "Clear finished files", ["tip_log"] = "Show or hide the activity log", ["tip_look"] = "Appearance and language",
                 ["start"] = "Start", ["stop"] = "Stop",
-                ["sec_model"] = "SPEECH MODEL", ["sec_subs"] = "SUBTITLES", ["sec_trans"] = "TRANSLATE TO", ["sec_options"] = "OPTIONS",
+                ["sec_model"] = "Speech model", ["sec_subs"] = "Subtitles", ["sec_trans"] = "Translate to", ["sec_options"] = "Options",
                 ["tip_model"] = "The model that listens to the audio. A language model (Persian, English, Turkish) is more accurate for that language.",
                 ["add_models"] = "Add or update models…",
                 ["tip_add_models"] = "Opens the installer, which downloads more models. Your settings and word list are kept.",
@@ -98,6 +103,11 @@ namespace WhisperLite.App
             ["fa"] = new Dictionary<string, string>
             {
                 ["self"] = "فارسی",
+                ["tagline"] = "زیرنویس آفلاین",
+                ["log_title"] = "گزارش کار",
+                ["status_done"] = "انجام شد", ["status_failed"] = "ناموفق", ["status_working"] = "در حال انجام",
+                ["accent_slate"] = "سنگی", ["accent_sage"] = "مریم‌گلی", ["accent_clay"] = "خاکی",
+                ["accent_plum"] = "آلویی", ["accent_graphite"] = "گرافیت",
                 ["lang_en"] = "انگلیسی", ["lang_fa"] = "فارسی", ["lang_tr"] = "ترکی",
                 ["queue"] = "صف کارها",
                 ["queue_empty"] = "هنوز فایلی اضافه نشده",
@@ -169,6 +179,11 @@ namespace WhisperLite.App
             ["tr"] = new Dictionary<string, string>
             {
                 ["self"] = "Türkçe",
+                ["tagline"] = "Çevrimdışı altyazı",
+                ["log_title"] = "İşlem günlüğü",
+                ["status_done"] = "Bitti", ["status_failed"] = "Başarısız", ["status_working"] = "İşleniyor",
+                ["accent_slate"] = "Arduvaz", ["accent_sage"] = "Adaçayı", ["accent_clay"] = "Kil",
+                ["accent_plum"] = "Erik", ["accent_graphite"] = "Grafit",
                 ["lang_en"] = "İngilizce", ["lang_fa"] = "Farsça", ["lang_tr"] = "Türkçe",
                 ["queue"] = "Kuyruk",
                 ["queue_empty"] = "Henüz dosya yok",
@@ -180,7 +195,7 @@ namespace WhisperLite.App
                 ["tip_add"] = "Dosya ekle", ["tip_folder"] = "Klasör ekle", ["tip_remove"] = "Seçilenleri kaldır",
                 ["tip_clear"] = "Bitenleri temizle", ["tip_log"] = "İşlem günlüğünü göster/gizle", ["tip_look"] = "Görünüm ve dil",
                 ["start"] = "Başlat", ["stop"] = "Durdur",
-                ["sec_model"] = "KONUŞMA MODELİ", ["sec_subs"] = "ALTYAZI", ["sec_trans"] = "ŞU DİLLERE ÇEVİR", ["sec_options"] = "SEÇENEKLER",
+                ["sec_model"] = "Konuşma modeli", ["sec_subs"] = "Altyazı", ["sec_trans"] = "Şu dillere çevir", ["sec_options"] = "Seçenekler",
                 ["tip_model"] = "Sesi dinleyen model. Bir dile özel model (Farsça, İngilizce, Türkçe) o dilde daha doğrudur.",
                 ["add_models"] = "Model ekle veya güncelle…",
                 ["tip_add_models"] = "Daha fazla model indirmek için kurulumu açar. Ayarlarınız ve kelime listeniz korunur.",

@@ -83,19 +83,42 @@ def make_vocab():
 
 def draw_icon(size):
     from PIL import Image, ImageDraw
-    s = size / 256.0
     big = 4  # draw large, then shrink: smooth edges
     W = int(256 * big)
-    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
     k = big
-    d.rounded_rectangle([0, 0, W - 1, W - 1], radius=56 * k, fill=(255, 106, 26, 255))
-    ink = (20, 20, 22, 255)
-    for x0, x1, y0, y1 in ((48, 69, 86, 118), (83, 103, 73, 131), (117, 138, 60, 139),
-                           (152, 173, 73, 131), (186, 207, 86, 118)):
+    # F-UI mineral matte slate tile (#4C7A8C) with subtle top-to-bottom sheen
+    # matching F-UI's logo.svg (10% white at top -> 10% black at bottom).
+    grad = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    px = grad.load()
+    base_r, base_g, base_b = 76, 122, 140  # #4C7A8C
+    for y in range(W):
+        t = y / float(W - 1)
+        if t < 0.5:
+            a = 0.10 * (1.0 - 2.0 * t)
+            r = int(round(base_r * (1.0 - a) + 255 * a))
+            g = int(round(base_g * (1.0 - a) + 255 * a))
+            b = int(round(base_b * (1.0 - a) + 255 * a))
+        else:
+            a = 0.10 * (2.0 * t - 1.0)
+            r = int(round(base_r * (1.0 - a)))
+            g = int(round(base_g * (1.0 - a)))
+            b = int(round(base_b * (1.0 - a)))
+        row_col = (r, g, b, 255)
+        for x in range(W):
+            px[x, y] = row_col
+
+    mask = Image.new("L", (W, W), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, W - 1, W - 1], radius=64 * k, fill=255)
+    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    im.paste(grad, (0, 0), mask)
+
+    d = ImageDraw.Draw(im)
+    ink = (255, 255, 255, 255)
+    for x0, x1, y0, y1 in ((50, 70, 88, 120), (84, 104, 74, 134), (118, 138, 60, 144),
+                           (152, 172, 74, 134), (186, 206, 88, 120)):
         d.rounded_rectangle([x0 * k, y0 * k, x1 * k, y1 * k], radius=(x1 - x0) / 2 * k, fill=ink)
-    d.rounded_rectangle([46 * k, 180 * k, 209 * k, 196 * k], radius=8 * k, fill=ink)
-    d.rounded_rectangle([76 * k, 210 * k, 179 * k, 225 * k], radius=7.5 * k, fill=(20, 20, 22, 230))
+    d.rounded_rectangle([50 * k, 178 * k, 206 * k, 193 * k], radius=7.5 * k, fill=ink)
+    d.rounded_rectangle([80 * k, 207 * k, 176 * k, 221 * k], radius=7 * k, fill=(255, 255, 255, 205))
     return im.resize((size, size), Image.LANCZOS)
 
 

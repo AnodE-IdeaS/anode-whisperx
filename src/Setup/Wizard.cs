@@ -343,7 +343,7 @@ namespace WhisperLite.Setup
             }
 
             if (!NeedLlama) return;
-            string lmarker = Path.Combine(llamaDir, "llama-" + Catalog.LlamaTag + "-" + plan.Flavor + ".txt");
+            string lmarker = Path.Combine(llamaDir, "llama-" + plan.LlamaTag + "-" + plan.Flavor + ".txt");
             if (File.Exists(lmarker) && File.Exists(Path.Combine(llamaDir, Platform.Exe("llama-server"))))
             {
                 Con.Good("Translation engine: already installed.");
@@ -369,7 +369,7 @@ namespace WhisperLite.Setup
                     if (!HardLink(dll, dst)) File.Copy(dll, dst, true);
                 }
             }
-            File.WriteAllText(lmarker, "llama.cpp " + Catalog.LlamaTag + " (" + plan.Flavor + ")\n");
+            File.WriteAllText(lmarker, "llama.cpp " + plan.LlamaTag + " (" + plan.Flavor + ")\n");
             try { File.Delete(lzip); } catch { }
             Con.Good("Translation engine installed (" + ln + " files).");
         }

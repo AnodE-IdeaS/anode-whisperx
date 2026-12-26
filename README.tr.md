@@ -164,13 +164,13 @@ uygulamanın dilini (English, فارسی, Türkçe) değiştirir.
 
 | No | Ad | Dil | Boyut | Bellek | Not |
 |---|---|---|---|---|---|
-| 1 | Persian givia turbo | Farsça | 3,2 GB indirme → 0,9 GB | 2 GB | Farsça için en doğru |
+| 1 | Persian givia turbo | Farsça | 1,6 GB indirme → 0,9 GB | 2 GB | Farsça için en doğru (v6) |
 | 2 | Persian Gholizadeh turbo | Farsça | 3,2 → 0,9 GB | 2 GB | ikinci görüş |
 | 3 | English TheWhisper turbo | İngilizce | 3,2 → 0,9 GB | 2 GB | İngilizce için en doğru |
 | 4 | English Parakeet v3 | İngilizce | 0,7 GB | 1,5 GB | çok hızlı |
-| 5 | Turkish Whisper large-v3 | Türkçe | 3,1 → 1,6 GB | 2,5 GB | Türkçe için en doğru |
+| 5 | Turkish TurkMedSTT large-v3 | Türkçe | 3,1 → 1,6 GB | 2,5 GB | Türkçe için en doğru |
 | 6 | Turkish Whisper turbo | Türkçe | 0,9 GB | 1,5 GB | daha hızlı |
-| 7 | Hy-MT3 7B | çeviri | 5,2 GB | 6,5 GB | en iyi çeviri |
+| 7 | Hy-MT3 7B | çeviri | 5,1 GB | 6,5 GB | en iyi çeviri |
 | 8 | Hy-MT3 1.8B | çeviri | 1,9 GB | 2,5 GB | daha hafif çeviri |
 
 “Bellek”, ekran kartı kullanıldığında ekran kartı belleği, aksi halde normal bellektir.
@@ -219,7 +219,7 @@ wxl-setup selftest
 wxl-setup version
 ```
 
-Örnek: `wxl-setup transcribe --model "Turkish Whisper large-v3" --translate en ~/Videos/*.mp4`
+Örnek: `wxl-setup transcribe --model "Turkish TurkMedSTT large-v3" --translate en ~/Videos/*.mp4`
 
 ---
 
@@ -290,7 +290,7 @@ veya diğer Farsça modeli deneyin.
 
 ## Kaynaktan derleme
 
-Gerekenler: .NET 8 SDK, Pillow ile Python 3.
+Gerekenler: .NET 10 SDK, Pillow ile Python 3.
 
 ```bash
 python3 tools/make_assets.py          # vocabulary, icons and fonts (downloaded and checked)
@@ -326,7 +326,7 @@ WhisperX Lite [MIT lisansı](LICENSE) ile yayımlanmıştır. Şu projelerin üz
 | [OpenAI Whisper](https://github.com/openai/whisper) | model tasarımı, tokenizer | MIT |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | konuşma algılayıcı | MIT |
 | [Hy-MT3](https://huggingface.co/tencent) | çeviri modelleri | model sayfasına bakın |
-| Konuşma modelleri (givia, MohammadGholizadeh, TheStageAI, NVIDIA Parakeet) | konuşma tanıma | her modelin sayfasına bakın |
+| Konuşma modelleri (givia, MohammadGholizadeh, TheStageAI, TurkMedSTT, NVIDIA Parakeet) | konuşma tanıma | her modelin sayfasına bakın |
 | [FFmpeg](https://ffmpeg.org) | ses ve video okuma | LGPL/GPL (ayrıca indirilir) |
 | [Avalonia](https://avaloniaui.net) | kullanıcı arayüzü | MIT |
 | [Vazirmatn](https://github.com/rastikerdar/vazirmatn) | Farsça yazı tipi | OFL 1.1 |

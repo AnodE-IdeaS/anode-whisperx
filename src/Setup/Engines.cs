@@ -15,6 +15,7 @@ namespace WhisperLite.Setup
     class EnginePlan
     {
         public string Flavor;           // cuda, metal, vulkan, cpu
+        public string LlamaTag = Catalog.LlamaTag;
         public string WhisperUrl, WhisperFile;
         public string LlamaUrl, LlamaFile;
         public string[] FfmpegUrls;
@@ -28,7 +29,7 @@ namespace WhisperLite.Setup
         const string GH = "https://github.com/";
 
         static string WhisperUp(string file) => GH + "ggml-org/whisper.cpp/releases/download/" + Catalog.WhisperTag + "/" + file;
-        static string LlamaUp(string file) => GH + "ggml-org/llama.cpp/releases/download/" + Catalog.LlamaTag + "/" + file;
+        static string LlamaUp(string file, string tag = Catalog.LlamaTag) => GH + "ggml-org/llama.cpp/releases/download/" + tag + "/" + file;
         static string Ours(string file) => GH + Catalog.Repo + "/releases/download/" + Catalog.EnginesRelease + "/" + file;
 
         static readonly Regex WinWhisper = new Regex(
@@ -76,7 +77,7 @@ namespace WhisperLite.Setup
                     p.LlamaUrl = LlamaUp(p.LlamaFile);
                     p.FfmpegUrls = new[] {
                         "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip",
-                        "https://github.com/GyanD/codexffmpeg/releases/download/9.0.1/ffmpeg-9.0.1-essentials_build.zip",
+                        "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
                         "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" };
                     p.WhisperKeep = WinWhisper;
                     p.LlamaKeep = WinLlama;
@@ -109,10 +110,11 @@ namespace WhisperLite.Setup
 
                 case "macos-x64":
                     p.Flavor = "cpu";
+                    p.LlamaTag = Catalog.LlamaTagMacX64;
                     p.WhisperFile = "whisper-" + Catalog.WhisperTag + "-macos-x64.tar.gz";
                     p.WhisperUrl = Ours(p.WhisperFile);
-                    p.LlamaFile = "llama-" + Catalog.LlamaTag + "-bin-macos-x64.tar.gz";
-                    p.LlamaUrl = LlamaUp(p.LlamaFile);
+                    p.LlamaFile = "llama-" + p.LlamaTag + "-bin-macos-x64.tar.gz";
+                    p.LlamaUrl = LlamaUp(p.LlamaFile, p.LlamaTag);
                     p.FfmpegUrls = new[] { "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-x64.gz" };
                     p.FfmpegGz = true;
                     p.WhisperKeep = UnixWhisper;

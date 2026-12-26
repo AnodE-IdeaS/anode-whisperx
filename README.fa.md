@@ -164,13 +164,13 @@ cd WhisperX-Lite
 
 | شماره | نام | زبان | حجم | حافظه | توضیح |
 |---|---|---|---|---|---|
-| ۱ | Persian givia turbo | فارسی | دانلود ۳٫۲ گیگ ← ۰٫۹ گیگ | ۲ گیگ | دقیق‌ترین برای فارسی |
+| ۱ | Persian givia turbo | فارسی | دانلود ۱٫۶ گیگ ← ۰٫۹ گیگ | ۲ گیگ | دقیق‌ترین برای فارسی (نسخهٔ ۶) |
 | ۲ | Persian Gholizadeh turbo | فارسی | ۳٫۲ ← ۰٫۹ گیگ | ۲ گیگ | نظر دوم |
 | ۳ | English TheWhisper turbo | انگلیسی | ۳٫۲ ← ۰٫۹ گیگ | ۲ گیگ | دقیق‌ترین برای انگلیسی |
 | ۴ | English Parakeet v3 | انگلیسی | ۰٫۷ گیگ | ۱٫۵ گیگ | بسیار سریع |
-| ۵ | Turkish Whisper large-v3 | ترکی | ۳٫۱ ← ۱٫۶ گیگ | ۲٫۵ گیگ | دقیق‌ترین برای ترکی |
+| ۵ | Turkish TurkMedSTT large-v3 | ترکی | ۳٫۱ ← ۱٫۶ گیگ | ۲٫۵ گیگ | دقیق‌ترین برای ترکی |
 | ۶ | Turkish Whisper turbo | ترکی | ۰٫۹ گیگ | ۱٫۵ گیگ | سریع‌تر |
-| ۷ | Hy-MT3 7B | ترجمه | ۵٫۲ گیگ | ۶٫۵ گیگ | بهترین ترجمه |
+| ۷ | Hy-MT3 7B | ترجمه | ۵٫۱ گیگ | ۶٫۵ گیگ | بهترین ترجمه |
 | ۸ | Hy-MT3 1.8B | ترجمه | ۱٫۹ گیگ | ۲٫۵ گیگ | ترجمهٔ سبک‌تر |
 
 منظور از «حافظه»، حافظهٔ کارت گرافیک است وقتی از آن استفاده شود، وگرنه حافظهٔ معمولی (RAM). نصب‌کننده با توجه به رایانهٔ شما مدل پیشنهاد می‌دهد و بعداً هم می‌توانید مدل اضافه یا حذف کنید. هر مدل دیگری از whisper.cpp هم کار می‌کند: فایل ⁦`.bin`⁩ را در پوشهٔ ⁦`models`⁩ بگذارید و نامش را به شکل ⁦`<Language> <name>.bin`⁩ بگذارید، مثلاً ⁦`Persian my-model.bin`⁩.
@@ -297,7 +297,7 @@ xattr -dr com.apple.quarantine ~/Applications/"WhisperX Lite.app"
 
 ## ساختن از روی کد
 
-پیش‌نیازها: ‏.NET 8 SDK و Python 3 همراه با Pillow.
+پیش‌نیازها: ‏.NET 10 SDK و Python 3 همراه با Pillow.
 
 </div>
 
@@ -334,7 +334,7 @@ dotnet publish src/App   -c Release -r linux-x64 --self-contained -p:PublishSing
 | [OpenAI Whisper](https://github.com/openai/whisper) | طراحی مدل و توکنایزر | MIT |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | تشخیص گفتار | MIT |
 | [Hy-MT3](https://huggingface.co/tencent) | مدل‌های ترجمه | صفحهٔ مدل را ببینید |
-| مدل‌های گفتار (givia، MohammadGholizadeh، TheStageAI، NVIDIA Parakeet) | تشخیص گفتار | صفحهٔ هر مدل را ببینید |
+| مدل‌های گفتار (givia، MohammadGholizadeh، TheStageAI، TurkMedSTT، NVIDIA Parakeet) | تشخیص گفتار | صفحهٔ هر مدل را ببینید |
 | [FFmpeg](https://ffmpeg.org) | خواندن صدا و ویدیو | LGPL/GPL (جداگانه دانلود می‌شود) |
 | [Avalonia](https://avaloniaui.net) | رابط کاربری | MIT |
 | [وزیرمتن](https://github.com/rastikerdar/vazirmatn) | قلم فارسی | OFL 1.1 |

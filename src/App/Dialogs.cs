@@ -1,4 +1,4 @@
-// Small modal dialogs drawn with Avalonia itself (no native message box on Linux).
+// Small modal dialogs styled with F-UI's mineral matte card & button tokens.
 
 using System.Threading.Tasks;
 using Avalonia;
@@ -23,16 +23,35 @@ namespace WhisperLite.App
                 FontFamily = owner.FontFamily,
                 ShowInTaskbar = false,
             };
-            var text = new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap, MaxWidth = 360, FontSize = 14 };
+            w.Bind(Window.BackgroundProperty, w.GetResourceObservable("CardBackground"));
+
+            var text = new TextBlock
+            {
+                Text = question,
+                TextWrapping = TextWrapping.Wrap,
+                MaxWidth = 360,
+                FontSize = 13.5,
+                LineHeight = 20,
+            };
+            text.Bind(TextBlock.ForegroundProperty, text.GetResourceObservable("InkPrimary"));
+
             var yesButton = new Button { Content = yes, Padding = new Thickness(14, 6) };
-            yesButton.Classes.Add("accent");
+            yesButton.Classes.Add("fui-primary");
             var noButton = new Button { Content = no, Padding = new Thickness(14, 6), IsDefault = true, IsCancel = true };
+            noButton.Classes.Add("fui-ghost");
             yesButton.Click += (s, e) => { result = true; w.Close(); };
             noButton.Click += (s, e) => w.Close();
-            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
+
+            var buttons = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                HorizontalAlignment = HorizontalAlignment.Right,
+            };
             buttons.Children.Add(noButton);
             buttons.Children.Add(yesButton);
-            var panel = new StackPanel { Margin = new Thickness(22), Spacing = 18 };
+
+            var panel = new StackPanel { Margin = new Thickness(20), Spacing = 18 };
             panel.Children.Add(text);
             panel.Children.Add(buttons);
             w.Content = panel;
