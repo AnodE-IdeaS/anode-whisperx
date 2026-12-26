@@ -1,0 +1,7 @@
+total 37948
+drwxr-xr-x 2 runner runner     4096 Dec 26 16:55 .
+drwxr-xr-x 4 runner runner     4096 Dec 26 16:55 ..
+-rw-r--r-- 1 runner runner  5673833 Dec 26 16:55 whisper-b5907-linux-arm64.tar.gz
+-rw-r--r-- 1 runner runner 20785031 Dec 26 16:55 whisper-b5907-linux-x64.tar.gz
+-rw-r--r-- 1 runner runner  7775467 Dec 26 16:55 whisper-b5907-macos-arm64.tar.gz
+-rw-r--r-- 1 runner runner  4604565 Dec 26 16:55 whisper-b5907-macos-x64.tar.gz
