@@ -41,7 +41,7 @@ namespace WhisperLite.Setup
                         Console.Out.Write("quiet ok");
                         return 0;
                     case "version": case "--version":
-                        Console.WriteLine("WhisperX Lite " + Version());
+                        Console.WriteLine("AnodE WhisperX " + Version());
                         return 0;
                     default: return Usage();
                 }
@@ -62,13 +62,13 @@ namespace WhisperLite.Setup
 
         static int Usage()
         {
-            Console.WriteLine("WhisperX Lite " + Version());
-            Console.WriteLine("  wxl-setup                          install, update or add models");
-            Console.WriteLine("  wxl-setup install [--dir D] [--models 1,3,7] [--yes]");
-            Console.WriteLine("  wxl-setup transcribe [--model NAME] [--translate en,fa,tr] [--out DIR] FILES...");
-            Console.WriteLine("  wxl-setup fix FILE.srt ...");
-            Console.WriteLine("  wxl-setup convert FOLDER OUT.bin");
-            Console.WriteLine("  wxl-setup uninstall [--all]");
+            Console.WriteLine("AnodE WhisperX " + Version());
+            Console.WriteLine("  anode-whisperx-setup                          install, update or add models");
+            Console.WriteLine("  anode-whisperx-setup install [--dir D] [--models 1,3,7] [--yes]");
+            Console.WriteLine("  anode-whisperx-setup transcribe [--model NAME] [--translate en,fa,tr] [--out DIR] FILES...");
+            Console.WriteLine("  anode-whisperx-setup fix FILE.srt ...");
+            Console.WriteLine("  anode-whisperx-setup convert FOLDER OUT.bin");
+            Console.WriteLine("  anode-whisperx-setup uninstall [--all]");
             return 2;
         }
 
@@ -103,9 +103,10 @@ namespace WhisperLite.Setup
             if (!string.IsNullOrEmpty(env) && Directory.Exists(env)) return env;
             string here = AppContext.BaseDirectory;
             if (Directory.Exists(Path.Combine(here, "engine"))) return here;
+            Platform.MigrateLegacyConfig();
             string rec = Wizard.RecordedDir();
             if (rec != null && Directory.Exists(rec)) return rec;
-            throw new Exception("WhisperX Lite is not installed yet. Run wxl-setup without arguments first.");
+            throw new Exception("AnodE WhisperX is not installed yet. Run anode-whisperx-setup without arguments first.");
         }
 
         static int Transcribe(List<string> a)
@@ -200,8 +201,9 @@ namespace WhisperLite.Setup
         static int Uninstall(List<string> a)
         {
             bool all = Flag(a, "--all");
+            Platform.MigrateLegacyConfig();
             string appDir = Wizard.RecordedDir();
-            Con.Banner("WhisperX Lite - remove", "");
+            Con.Banner("AnodE WhisperX - remove", "");
             Con.Explain("This removes the program folder with its engines and models, and the shortcuts. " +
                         (all ? "Your settings and word list are removed too." :
                                "Your settings and your word list stay in " + Platform.ConfigDir + " (add --all to remove them too)."));
@@ -215,13 +217,21 @@ namespace WhisperLite.Setup
             {
                 if (Platform.Windows)
                     foreach (var d in new[] { Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.Programs })
-                        File.Delete(Path.Combine(Environment.GetFolderPath(d), "WhisperX Lite.lnk"));
+                        foreach (var name in new[] { "AnodE WhisperX.lnk", "WhisperX Lite.lnk" })
+                            File.Delete(Path.Combine(Environment.GetFolderPath(d), name));
                 else if (Platform.Mac)
                 {
-                    string app = Path.Combine(Platform.Home, "Applications", "WhisperX Lite.app");
-                    if (Directory.Exists(app)) Directory.Delete(app, true);
+                    foreach (var name in new[] { "AnodE WhisperX.app", "WhisperX Lite.app" })
+                    {
+                        string app = Path.Combine(Platform.Home, "Applications", name);
+                        if (Directory.Exists(app)) Directory.Delete(app, true);
+                    }
                 }
-                else File.Delete(Path.Combine(Platform.Home, ".local", "share", "applications", "whisperx-lite.desktop"));
+                else
+                {
+                    foreach (var name in new[] { "anode-whisperx.desktop", "whisperx-lite.desktop" })
+                        File.Delete(Path.Combine(Platform.Home, ".local", "share", "applications", name));
+                }
                 Con.Good("Shortcuts removed.");
             }
             catch { }

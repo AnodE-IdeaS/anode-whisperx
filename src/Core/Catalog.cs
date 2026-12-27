@@ -45,7 +45,7 @@ namespace WhisperLite
         public const string LlamaTag = "b13721";           // llama.cpp
         public const string LlamaTagMacX64 = "b13050";     // last llama.cpp release with macOS Intel build
         public const string Hf = "https://huggingface.co";
-        public const string Repo = "rahaanet2025/whisperx-lite";   // engines for macOS and Linux are built here
+        public const string Repo = "rahaanet2025/anode-whisperx";   // engines for macOS and Linux are built here
         public const string EnginesRelease = "engines-" + WhisperTag;
 
         public static readonly string[] VadUrls = {

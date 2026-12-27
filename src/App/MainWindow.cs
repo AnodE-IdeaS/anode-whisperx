@@ -91,12 +91,12 @@ namespace WhisperLite.App
             settings = new Settings(AppDir);
             engine = new Engine(AppDir);
             engine.Log = s => AddLogSafe(s);
-            Title = "WhisperX Lite";
+            Title = "AnodE WhisperX";
             Width = 1120;
             Height = 700;
             MinWidth = 820;
             MinHeight = 520;
-            try { Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://WhisperXLite/Assets/icon.png"))); } catch { }
+            try { Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://AnodEWhisperX/Assets/icon.png"))); } catch { }
             LoadSettings();
             RefreshModels();
             Build();
@@ -233,8 +233,8 @@ namespace WhisperLite.App
         void Build()
         {
             FlowDirection = UiLang == "fa" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-            FontFamily = new FontFamily("fonts:Inter#Inter, avares://WhisperXLite/Assets/Fonts#Vazirmatn");
-            if (UiLang == "fa") FontFamily = new FontFamily("avares://WhisperXLite/Assets/Fonts#Vazirmatn, fonts:Inter#Inter");
+            FontFamily = new FontFamily("fonts:Inter#Inter, avares://AnodEWhisperX/Assets/Fonts#Vazirmatn");
+            if (UiLang == "fa") FontFamily = new FontFamily("avares://AnodEWhisperX/Assets/Fonts#Vazirmatn, fonts:Inter#Inter");
 
             this.Bind(BackgroundProperty, this.GetResourceObservable("AppBackground"));
 
@@ -345,21 +345,36 @@ namespace WhisperLite.App
             };
             var badge = new Border
             {
-                Width = 30, Height = 30,
-                CornerRadius = new CornerRadius(8),
+                Width = 32, Height = 32,
+                CornerRadius = new CornerRadius(9),
+                ClipToBounds = true,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, 10, 0),
             };
-            badge.Bind(Border.BackgroundProperty, badge.GetResourceObservable("AccentBrush"));
-            var brandGlyph = Glyph(GBrand, 17);
-            brandGlyph.Bind(PathIcon.ForegroundProperty, brandGlyph.GetResourceObservable("AccentOnBrush"));
-            badge.Child = brandGlyph;
+            try
+            {
+                using var s = Avalonia.Platform.AssetLoader.Open(new Uri("avares://AnodEWhisperX/Assets/icon.png"));
+                badge.Child = new Image
+                {
+                    Source = new Avalonia.Media.Imaging.Bitmap(s),
+                    Width = 32,
+                    Height = 32,
+                    Stretch = Stretch.UniformToFill,
+                };
+            }
+            catch
+            {
+                badge.Bind(Border.BackgroundProperty, badge.GetResourceObservable("AccentBrush"));
+                var brandGlyph = Glyph(GBrand, 17);
+                brandGlyph.Bind(PathIcon.ForegroundProperty, brandGlyph.GetResourceObservable("AccentOnBrush"));
+                badge.Child = brandGlyph;
+            }
             brand.Children.Add(badge);
 
             var brandText = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 0 };
             brandText.Children.Add(new TextBlock
             {
-                Text = "WhisperX Lite",
+                Text = "AnodE WhisperX",
                 FontSize = 15,
                 FontWeight = FontWeight.SemiBold,
             });
@@ -417,7 +432,7 @@ namespace WhisperLite.App
             var dot = new Border { Width = 7, Height = 7, CornerRadius = new CornerRadius(3.5), VerticalAlignment = VerticalAlignment.Center };
             dot.Bind(Border.BackgroundProperty, dot.GetResourceObservable("SuccessBrush"));
             verStack.Children.Add(dot);
-            var verText = new TextBlock { Text = "WhisperX Lite " + AppVersion, FontSize = 11.5 };
+            var verText = new TextBlock { Text = "AnodE WhisperX " + AppVersion, FontSize = 11.5 };
             verText.Bind(TextBlock.ForegroundProperty, verText.GetResourceObservable("InkTertiary"));
             verStack.Children.Add(verText);
             DockPanel.SetDock(verStack, Dock.Left);
@@ -1165,7 +1180,8 @@ namespace WhisperLite.App
 
         void RunInstaller()
         {
-            string setup = Path.Combine(AppDir, Platform.Exe("wxl-setup"));
+            string setup = Path.Combine(AppDir, Platform.Exe("anode-whisperx-setup"));
+            if (!File.Exists(setup)) setup = Path.Combine(AppDir, Platform.Exe("wxl-setup"));
             if (!File.Exists(setup)) { Note(T("no_setup"), setup, 3); return; }
             try
             {

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>WhisperXLite</AssemblyName>
+    <AssemblyName>AnodEWhisperX</AssemblyName>
     <RootNamespace>WhisperLite.App</RootNamespace>
     <Nullable>disable</Nullable>
     <ApplicationIcon>../../res/icon.ico</ApplicationIcon>

@@ -81,44 +81,157 @@ def make_vocab():
     print("vocab_mel128.bin: %d bytes, checksum OK" % len(blob))
 
 
+def _lerp_rgb(c0, c1, t):
+    t = max(0.0, min(1.0, t))
+    return (
+        int(round(c0[0] + (c1[0] - c0[0]) * t)),
+        int(round(c0[1] + (c1[1] - c0[1]) * t)),
+        int(round(c0[2] + (c1[2] - c0[2]) * t)),
+    )
+
+
+def _multi_grad(stops, t):
+    t = max(0.0, min(1.0, t))
+    for i in range(len(stops) - 1):
+        p0, c0 = stops[i]
+        p1, c1 = stops[i + 1]
+        if t <= p1:
+            return _lerp_rgb(c0, c1, (t - p0) / max(1e-6, p1 - p0))
+    return stops[-1][1]
+
+
+def _cubic(p0, p1, p2, p3, steps=160):
+    pts = []
+    for i in range(steps + 1):
+        t = i / float(steps)
+        mt = 1.0 - t
+        x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
+        y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
+        pts.append((x, y))
+    return pts
+
+
+def _stroke_gradient(canvas, pts, width, stops, alpha=255):
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(canvas)
+    r = width / 2.0
+    n = max(1, len(pts) - 1)
+    for i, (x, y) in enumerate(pts):
+        col = _multi_grad(stops, i / float(n)) + (alpha,)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=col)
+
+
 def draw_icon(size):
-    from PIL import Image, ImageDraw
-    big = 4  # draw large, then shrink: smooth edges
-    W = int(256 * big)
-    k = big
-    # F-UI mineral matte slate tile (#4C7A8C) with subtle top-to-bottom sheen
-    # matching F-UI's logo.svg (10% white at top -> 10% black at bottom).
-    grad = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    px = grad.load()
-    base_r, base_g, base_b = 76, 122, 140  # #4C7A8C
+    """Draw the AnodE WhisperX app icon matching the AnodE studio language:
+    deep midnight navy squircle, glowing cyan-to-violet 'A' monogram, warm gold
+    orbital swoosh, and crisp audio/subtitle accent bars at the base."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W = 1024  # 4x supersampled from 256 -> silky smooth anti-aliasing
+    s = W / 64.0
+
+    # 1. Deep navy diagonal gradient background (#1E293B -> #0C121E) with ambient glow
+    bg = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    px = bg.load()
+    c_tl, c_br = (30, 41, 59), (12, 18, 30)
+    cx, cy = W * 0.50, W * 0.44
+    max_r = W * 0.50
     for y in range(W):
-        t = y / float(W - 1)
-        if t < 0.5:
-            a = 0.10 * (1.0 - 2.0 * t)
-            r = int(round(base_r * (1.0 - a) + 255 * a))
-            g = int(round(base_g * (1.0 - a) + 255 * a))
-            b = int(round(base_b * (1.0 - a) + 255 * a))
-        else:
-            a = 0.10 * (2.0 * t - 1.0)
-            r = int(round(base_r * (1.0 - a)))
-            g = int(round(base_g * (1.0 - a)))
-            b = int(round(base_b * (1.0 - a)))
-        row_col = (r, g, b, 255)
+        ny = y / float(W - 1)
+        dy = (y - cy) / max_r
+        dy2 = dy * dy
         for x in range(W):
-            px[x, y] = row_col
+            nx = x / float(W - 1)
+            t = 0.5 * (nx + ny)
+            r = c_tl[0] + (c_br[0] - c_tl[0]) * t
+            g = c_tl[1] + (c_br[1] - c_tl[1]) * t
+            b = c_tl[2] + (c_br[2] - c_tl[2]) * t
+            dx = (x - cx) / max_r
+            dist = (dx * dx + dy2) ** 0.5
+            if dist < 1.0:
+                gl = (1.0 - dist) ** 2
+                r += 56 * 0.24 * gl
+                g += 189 * 0.24 * gl
+                b += 248 * 0.24 * gl
+            px[x, y] = (min(255, int(r)), min(255, int(g)), min(255, int(b)), 255)
 
     mask = Image.new("L", (W, W), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, W - 1, W - 1], radius=64 * k, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, W - 1, W - 1], radius=int(16 * s), fill=255)
     im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    im.paste(grad, (0, 0), mask)
+    im.paste(bg, (0, 0), mask)
 
-    d = ImageDraw.Draw(im)
-    ink = (255, 255, 255, 255)
-    for x0, x1, y0, y1 in ((50, 70, 88, 120), (84, 104, 74, 134), (118, 138, 60, 144),
-                           (152, 172, 74, 134), (186, 206, 88, 120)):
-        d.rounded_rectangle([x0 * k, y0 * k, x1 * k, y1 * k], radius=(x1 - x0) / 2 * k, fill=ink)
-    d.rounded_rectangle([50 * k, 178 * k, 206 * k, 193 * k], radius=7.5 * k, fill=ink)
-    d.rounded_rectangle([80 * k, 207 * k, 176 * k, 221 * k], radius=7 * k, fill=(255, 255, 255, 205))
+    # Crisp hairline slate border
+    border = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    ImageDraw.Draw(border).rounded_rectangle(
+        [int(1 * s), int(1 * s), W - int(1 * s) - 1, W - int(1 * s) - 1],
+        radius=int(15 * s),
+        outline=(148, 163, 184, 58),
+        width=max(2, int(1.2 * s)),
+    )
+    im.alpha_composite(border)
+
+    # 2. Luminous cyan-to-violet 'A' monogram (slightly lifted to leave room for subtitle bars)
+    leg_stops = [
+        (0.00, (34, 211, 238)),   # #22D3EE
+        (0.38, (56, 189, 248)),   # #38BDF8
+        (0.68, (129, 140, 248)),  # #818CF8
+        (1.00, (168, 85, 247)),   # #A855F7
+    ]
+    pts_left = _cubic((15.5 * s, 45.5 * s), (21.5 * s, 30.5 * s), (27.5 * s, 16.5 * s), (30.0 * s, 11.4 * s), 120)
+    pts_apex = _cubic((30.0 * s, 11.4 * s), (31.1 * s, 9.2 * s), (32.9 * s, 9.2 * s), (34.0 * s, 11.4 * s), 40)
+    pts_right = _cubic((34.0 * s, 11.4 * s), (36.5 * s, 16.5 * s), (42.5 * s, 30.5 * s), (48.5 * s, 45.5 * s), 120)
+    pts_a = pts_left + pts_apex[1:] + pts_right[1:]
+
+    # Soft outer glow behind the 'A'
+    glow_layer = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    _stroke_gradient(glow_layer, pts_a, 9.6 * s, leg_stops, alpha=95)
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=2.2 * s))
+    im.alpha_composite(glow_layer)
+
+    # Sharp 'A' stroke + luminous inner crest highlight
+    a_layer = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    _stroke_gradient(a_layer, pts_a, 6.8 * s, leg_stops, alpha=255)
+    hi_pts = _cubic((17.5 * s, 42.5 * s), (23.0 * s, 28.5 * s), (28.0 * s, 16.2 * s), (31.4 * s, 11.4 * s), 90)
+    _stroke_gradient(a_layer, hi_pts, 1.8 * s, [(0.0, (165, 243, 252)), (1.0, (240, 249, 255))], alpha=220)
+    im.alpha_composite(a_layer)
+
+    # 3. Warm gold-amber orbital swoosh crossing the 'A'
+    r2_stops = [
+        (0.00, (56, 189, 248)),
+        (0.32, (245, 158, 11)),
+        (0.62, (254, 240, 138)),
+        (1.00, (192, 132, 252)),
+    ]
+    r1_stops = [
+        (0.00, (245, 158, 11)),
+        (0.55, (253, 224, 71)),
+        (1.00, (251, 146, 60)),
+    ]
+    swoosh_up = _cubic((16.0 * s, 45.5 * s), (25.5 * s, 41.0 * s), (35.5 * s, 32.5 * s), (53.5 * s, 21.5 * s), 140)
+    swoosh_arc = _cubic((13.5 * s, 33.0 * s), (10.5 * s, 26.5 * s), (18.5 * s, 23.0 * s), (27.5 * s, 27.8 * s), 80) + \
+                 _cubic((27.5 * s, 27.8 * s), (34.0 * s, 31.2 * s), (39.5 * s, 35.5 * s), (46.0 * s, 32.8 * s), 80)[1:]
+
+    swoosh_glow = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    _stroke_gradient(swoosh_glow, swoosh_up, 6.2 * s, r2_stops, alpha=95)
+    _stroke_gradient(swoosh_glow, swoosh_arc, 6.6 * s, r1_stops, alpha=95)
+    swoosh_glow = swoosh_glow.filter(ImageFilter.GaussianBlur(radius=1.8 * s))
+    im.alpha_composite(swoosh_glow)
+
+    swoosh = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    _stroke_gradient(swoosh, swoosh_up, 4.1 * s, r2_stops, alpha=255)
+    _stroke_gradient(swoosh, swoosh_arc, 4.5 * s, r1_stops, alpha=255)
+    # Bright core spark at crossover
+    sd = ImageDraw.Draw(swoosh)
+    scx, scy, sr = 33.4 * s, 32.4 * s, 2.6 * s
+    sd.ellipse([scx - sr, scy - sr, scx + sr, scy + sr], fill=(254, 249, 195, 255))
+    im.alpha_composite(swoosh)
+
+    # 4. Crisp WhisperX subtitle/caption bars along the base (distinctive subtitle cue!)
+    bars = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bars)
+    bd.rounded_rectangle([14.5 * s, 52.0 * s, 49.5 * s, 55.2 * s], radius=1.6 * s, fill=(226, 232, 240, 235))
+    bd.rounded_rectangle([22.0 * s, 57.2 * s, 42.0 * s, 59.8 * s], radius=1.3 * s, fill=(125, 211, 252, 210))
+    im.alpha_composite(bars)
+
     return im.resize((size, size), Image.LANCZOS)
 
 

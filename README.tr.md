@@ -1,4 +1,4 @@
-# WhisperX Lite
+# AnodE WhisperX
 
 [English](README.md) · [فارسی](README.fa.md) · **Türkçe**
 
@@ -15,7 +15,7 @@ altyazılar alın — isterseniz diğer iki dile çevirisiyle birlikte.
   Mac’te Apple Silicon (Metal), Linux’ta Vulkan — yoksa işlemciyi.
 * **Windows, macOS ve Linux**, Intel/AMD ve ARM.
 
-![WhisperX Lite](https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/ci-logs/screens/main-tr-dark.png)
+![AnodE WhisperX](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-tr-dark.png)
 
 ---
 
@@ -45,8 +45,8 @@ daha az) ve kurulum sırasında internet bağlantısı gerekir.
 
 **Seçenek A — indirme:**
 
-1. [Son sürümü](https://github.com/rahaanet2025/whisperx-lite/releases/latest) açın ve
-   `WhisperX-Lite-windows-x64.zip` dosyasını indirin (ARM dizüstü bilgisayarda `-windows-arm64.zip`).
+1. [Son sürümü](https://github.com/rahaanet2025/anode-whisperx/releases/latest) açın ve
+   `AnodE-WhisperX-windows-x64.zip` dosyasını indirin (ARM dizüstü bilgisayarda `-windows-arm64.zip`).
 2. Zip dosyasına sağ tıklayın → **Tümünü Ayıkla…**
 3. Açılan klasörde **`Install.bat`** dosyasına çift tıklayın. Windows *“Windows
    bilgisayarınızı korudu”* derse **Ek bilgi → Yine de çalıştır**’a tıklayın
@@ -55,7 +55,7 @@ daha az) ve kurulum sırasında internet bağlantısı gerekir.
 **Seçenek B — PowerShell’de tek satır:**
 
 ```powershell
-irm https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.ps1 | iex
 ```
 
 ### macOS (12 Monterey veya daha yeni, Apple Silicon veya Intel)
@@ -63,14 +63,14 @@ irm https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/ge
 **Seçenek A — Terminal’de tek satır (en kolayı):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
 ```
 
 **Seçenek B — indirme:**
 
-1. [Son sürümden](https://github.com/rahaanet2025/whisperx-lite/releases/latest)
-   `WhisperX-Lite-macos-arm64.tar.gz` (Apple Silicon: M1, M2, M3, M4…) veya
-   `WhisperX-Lite-macos-x64.tar.gz` (Intel Mac) dosyasını indirin.
+1. [Son sürümden](https://github.com/rahaanet2025/anode-whisperx/releases/latest)
+   `AnodE-WhisperX-macos-arm64.tar.gz` (Apple Silicon: M1, M2, M3, M4…) veya
+   `AnodE-WhisperX-macos-x64.tar.gz` (Intel Mac) dosyasını indirin.
 2. Açmak için çift tıklayın.
 3. Açılan klasörde **`Install.command`’a sağ tıklayın → Aç → Aç**.
    (Uygulama Apple tarafından onaylanmadığı için ilk seferde düz çift tıklama reddedilir.)
@@ -80,14 +80,14 @@ Uygulama **Uygulamalar** (Applications) klasörüne yerleştirilir.
 ### Linux (x64 veya ARM64; glibc 2.35+, ör. Ubuntu 22.04, Debian 12, Fedora 36 veya daha yeni)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
 ```
 
-Ya da `WhisperX-Lite-linux-x64.tar.gz` / `-linux-arm64.tar.gz` dosyasını indirin ve:
+Ya da `AnodE-WhisperX-linux-x64.tar.gz` / `-linux-arm64.tar.gz` dosyasını indirin ve:
 
 ```bash
-tar -xzf WhisperX-Lite-linux-x64.tar.gz
-cd WhisperX-Lite
+tar -xzf AnodE-WhisperX-linux-x64.tar.gz
+cd AnodE-WhisperX
 ./Install.sh
 ```
 
@@ -102,7 +102,7 @@ Uygulama, uygulamalar menüsünde görünür.
 Kurulumun tüm seçenekleri komut satırından verilebilir, örneğin:
 
 ```bash
-./wxl-setup install --dir ~/WhisperX-Lite --models 1,3,7 --yes
+./anode-whisperx-setup install --dir ~/AnodE-WhisperX --models 1,3,7 --yes
 ```
 
 `--yes` önerilen tüm cevapları sormadan kabul eder.
@@ -210,16 +210,16 @@ içe aktaracağınız bir liste olup olmadığını sorar.
 Kurulum programı aynı zamanda bir komut satırı aracıdır:
 
 ```text
-wxl-setup install    [--dir DIR] [--models 1,3,7] [--yes]
-wxl-setup transcribe [--model NAME] [--translate en,fa,tr] [--out DIR] [--cpu] [--no-fix] FILES...
-wxl-setup fix        FILE.srt...            # only apply the word list
-wxl-setup convert    HF_FOLDER OUT.bin      # Hugging Face Whisper -> whisper.cpp
-wxl-setup uninstall  [--all]
-wxl-setup selftest
-wxl-setup version
+anode-whisperx-setup install    [--dir DIR] [--models 1,3,7] [--yes]
+anode-whisperx-setup transcribe [--model NAME] [--translate en,fa,tr] [--out DIR] [--cpu] [--no-fix] FILES...
+anode-whisperx-setup fix        FILE.srt...            # only apply the word list
+anode-whisperx-setup convert    HF_FOLDER OUT.bin      # Hugging Face Whisper -> whisper.cpp
+anode-whisperx-setup uninstall  [--all]
+anode-whisperx-setup selftest
+anode-whisperx-setup version
 ```
 
-Örnek: `wxl-setup transcribe --model "Turkish TurkMedSTT large-v3" --translate en ~/Videos/*.mp4`
+Örnek: `anode-whisperx-setup transcribe --model "Turkish TurkMedSTT large-v3" --translate en ~/Videos/*.mp4`
 
 ---
 
@@ -229,8 +229,8 @@ wxl-setup version
   çalıştırın. Kurulumunuzu bulur ve yalnızca değişenleri günceller. Ayarlar, modeller
   ve kelime listeniz korunur.
 * **Model ekleme:** uygulamada **Model ekle veya güncelle…**’ye tıklayın (kurulumu açar).
-* **Kaldırma:** `wxl-setup uninstall` uygulamayı, motorları ve modelleri kaldırır; ayarlarınızı
-  ve kelime listenizi korur. `wxl-setup uninstall --all` bunları da kaldırır.
+* **Kaldırma:** `anode-whisperx-setup uninstall` uygulamayı, motorları ve modelleri kaldırır; ayarlarınızı
+  ve kelime listenizi korur. `anode-whisperx-setup uninstall --all` bunları da kaldırır.
 
 ---
 
@@ -238,8 +238,8 @@ wxl-setup version
 
 | Ne | Windows | macOS | Linux |
 |---|---|---|---|
-| Uygulama, motorlar, modeller | `%LOCALAPPDATA%\WhisperX-Lite` | `~/WhisperX-Lite` (uygulama `~/Applications` içinde) | `~/.local/share/whisperx-lite` |
-| Ayarlar, kelime listesi | `%APPDATA%\WhisperX Lite` | `~/Library/Application Support/WhisperX Lite` | `~/.config/whisperx-lite` |
+| Uygulama, motorlar, modeller | `%LOCALAPPDATA%\AnodE-WhisperX` | `~/AnodE-WhisperX` (uygulama `~/Applications` içinde) | `~/.local/share/anode-whisperx` |
+| Ayarlar, kelime listesi | `%APPDATA%\AnodE WhisperX` | `~/Library/Application Support/AnodE WhisperX` | `~/.config/anode-whisperx` |
 
 (Kurulum sırasında başka bir klasör seçebilirsiniz. Windows’ta yalnızca İngilizce
 harfler içeren bir klasör adı kullanın; konuşma motoru diğerlerini açamaz.)
@@ -266,10 +266,10 @@ kaldığı yerden devam eder. Bulunduğunuz yerde `huggingface.co` engelliyse bi
 kullanın veya model indirmelerini bir yansıya yönlendirin:
 
 ```bash
-HF_ENDPOINT=https://hf-mirror.com ./wxl-setup install        # macOS / Linux
+HF_ENDPOINT=https://hf-mirror.com ./anode-whisperx-setup install        # macOS / Linux
 ```
 ```powershell
-$env:HF_ENDPOINT="https://hf-mirror.com"; .\wxl-setup.exe install   # Windows
+$env:HF_ENDPOINT="https://hf-mirror.com"; .\anode-whisperx-setup.exe install   # Windows
 ```
 
 **“Bazı parçalar eksik.”** Kurulumu yeniden çalıştırın; eksik olanı onarır.
@@ -281,10 +281,10 @@ sürücüsünü güncelleyin; Linux’ta Vulkan sürücüsünü kurun.
 veya diğer Farsça modeli deneyin.
 
 **macOS uygulamanın “hasarlı” olduğunu veya “açılamadığını” söylüyor.** Terminal’de bir kez çalıştırın:
-`xattr -dr com.apple.quarantine ~/Applications/"WhisperX Lite.app"`
+`xattr -dr com.apple.quarantine ~/Applications/"AnodE WhisperX.app"`
 
 **Başka bir şey.** Günlüğü açın (araç çubuğundaki liste düğmesi) veya
-`wxl-setup selftest` çalıştırın ve gösterdiğiyle bir issue açın.
+`anode-whisperx-setup selftest` çalıştırın ve gösterdiğiyle bir issue açın.
 
 ---
 
@@ -296,7 +296,7 @@ Gerekenler: .NET 10 SDK, Pillow ile Python 3.
 python3 tools/make_assets.py          # vocabulary, icons and fonts (downloaded and checked)
 dotnet publish src/Setup -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -o out
 dotnet publish src/App   -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -o out/app
-./out/wxl-setup selftest
+./out/anode-whisperx-setup selftest
 ```
 
 Sisteminizin çalışma zamanı kimliğini kullanın: `win-x64`, `win-arm64`, `osx-arm64`,
@@ -307,7 +307,7 @@ whisper.cpp’yi derler.
 | Klasör | İçerik |
 |---|---|
 | `src/Core` | Motor hattı, altyazılar, kelime listesi, çevirmen, model dönüştürücü (arayüzsüz) |
-| `src/Setup` | `wxl-setup`: kurulum ve komut satırı aracı |
+| `src/Setup` | `anode-whisperx-setup`: kurulum ve komut satırı aracı |
 | `src/App` | Masaüstü uygulaması (Avalonia) |
 | `tests/Screens` | Ekran görüntüleri için uygulamayı ekransız çizer |
 | `install` | Tek satırlık kurulumlar |
@@ -317,7 +317,7 @@ whisper.cpp’yi derler.
 
 ## Teşekkürler ve lisanslar
 
-WhisperX Lite [MIT lisansı](LICENSE) ile yayımlanmıştır. Şu projelerin üzerine kuruludur:
+AnodE WhisperX [MIT lisansı](LICENSE) ile yayımlanmıştır. Şu projelerin üzerine kuruludur:
 
 | Proje | Kullanım | Lisans |
 |---|---|---|

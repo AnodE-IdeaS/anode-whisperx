@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# WhisperX Lite — one-line installer for macOS and Linux.
+# AnodE WhisperX — one-line installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
 #
 # What it does, step by step (nothing else):
 #   1. works out your system (macOS or Linux, Intel/AMD or ARM);
 #   2. downloads the matching package from the project's GitHub Releases page;
 #   3. unpacks it into a temporary folder;
-#   4. starts the installer (wxl-setup), which explains every step before doing it.
+#   4. starts the installer (anode-whisperx-setup), which explains every step before doing it.
 # Nothing is sent anywhere; no administrator password is needed.
 set -euo pipefail
 
-REPO="rahaanet2025/whisperx-lite"
+REPO="rahaanet2025/anode-whisperx"
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
@@ -28,9 +28,9 @@ esac
 # A Mac with Apple Silicon may run this script under Rosetta; prefer the native build.
 if [ "$os" = macos ] && [ "$arch" = x64 ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = 1 ]; then arch=arm64; fi
 
-name="WhisperX-Lite-$os-$arch.tar.gz"
+name="AnodE-WhisperX-$os-$arch.tar.gz"
 url="https://github.com/$REPO/releases/latest/download/$name"
-tmp="$(mktemp -d "${TMPDIR:-/tmp}/wxl.XXXXXX")"
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/awx.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 
 say "Your system: $os ($arch)"
@@ -46,8 +46,8 @@ fi
 say "Unpacking…"
 mkdir -p "$tmp/pkg"
 tar -xzf "$tmp/$name" -C "$tmp/pkg"
-pkg="$(find "$tmp/pkg" -maxdepth 2 -name wxl-setup -type f | head -n 1)"
-[ -n "$pkg" ] || fail "The package looks incomplete (wxl-setup not found)."
+pkg="$(find "$tmp/pkg" -maxdepth 2 -name anode-whisperx-setup -type f | head -n 1)"
+[ -n "$pkg" ] || fail "The package looks incomplete (anode-whisperx-setup not found)."
 chmod +x "$pkg"
 # Files fetched by curl are not quarantined, but be safe on macOS.
 [ "$os" = macos ] && xattr -dr com.apple.quarantine "$tmp/pkg" 2>/dev/null || true
@@ -56,7 +56,7 @@ say "Starting the installer. It explains each step before doing it."
 echo
 # Read answers from the keyboard even though this script came through a pipe.
 if [ -r /dev/tty ]; then
-  (cd "$(dirname "$pkg")" && ./wxl-setup install "$@" </dev/tty)
+  (cd "$(dirname "$pkg")" && ./anode-whisperx-setup install "$@" </dev/tty)
 else
-  (cd "$(dirname "$pkg")" && ./wxl-setup install --yes "$@")
+  (cd "$(dirname "$pkg")" && ./anode-whisperx-setup install --yes "$@")
 fi

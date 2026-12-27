@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify WhisperX Lite bilingual changelogs (README.md & README.fa.md) and build release notes.
+"""Verify AnodE WhisperX bilingual changelogs (README.md & README.fa.md) and build release notes.
 
 Usage:
   python3 tools/changelog.py check [--version 2.1.0]
@@ -189,7 +189,7 @@ def cmd_release_notes(version: str, out_path: str | None) -> None:
     template = RELEASE_TEMPLATE.read_text(encoding="utf-8").strip()
 
     parts = [
-        f"## WhisperX Lite v{version}",
+        f"## AnodE WhisperX v{version}",
         "",
         en_body,
         "",
@@ -197,7 +197,7 @@ def cmd_release_notes(version: str, out_path: str | None) -> None:
         "",
         '<div dir="rtl">',
         "",
-        f"## زیرنویس‌ساز WhisperX Lite نسخه‌ی {version}",
+        f"## زیرنویس‌ساز AnodE WhisperX نسخه‌ی {version}",
         "",
         fa_body,
         "",

@@ -2,27 +2,27 @@
 
 <p align="right"><b>فارسی</b> · <a href="README.md">⁦English⁩</a> · <a href="README.tr.md">⁦Türkçe⁩</a></p>
 
-# زیرنویس‌ساز ⁦WhisperX Lite⁩
+# زیرنویس‌ساز ⁦AnodE WhisperX⁩
 
-**برنامه‌ی ⁦WhisperX Lite⁩ یک زیرنویس‌ساز و مترجم کاملاً آفلاین و خصوصی** برای **ویندوز، مک (⁦macOS⁩) و لینوکس** (اینتل، ⁦AMD⁩ و ⁦ARM⁩) است. ویدیو، فایل صوتی یا کل پوشه را در برنامه بیندازید، **شروع** را بزنید و زیرنویس دقیق ⁦`.srt`⁩، ⁦`.vtt`⁩ یا ⁦`.txt`⁩ به **فارسی، انگلیسی یا ترکی** بگیرید — همراه با ترجمه‌ی عصبی و آفلاین به دو زبان دیگر در صورت تمایل.
+**برنامه‌ی ⁦AnodE WhisperX⁩ یک زیرنویس‌ساز و مترجم کاملاً آفلاین و خصوصی** برای **ویندوز، مک (⁦macOS⁩) و لینوکس** (اینتل، ⁦AMD⁩ و ⁦ARM⁩) است. ویدیو، فایل صوتی یا کل پوشه را در برنامه بیندازید، **شروع** را بزنید و زیرنویس دقیق ⁦`.srt`⁩، ⁦`.vtt`⁩ یا ⁦`.txt`⁩ به **فارسی، انگلیسی یا ترکی** بگیرید — همراه با ترجمه‌ی عصبی و آفلاین به دو زبان دیگر در صورت تمایل.
 
-همه‌چیز به‌صورت محلی روی رایانه‌ی خودتان با موتورهای بومی **⁦whisper.cpp⁩** (تشخیص گفتار)، **⁦Silero VAD⁩** (تشخیص بخش‌های گفتار) و **⁦llama.cpp + Tencent Hy-MT3⁩** (ترجمه) و در قالب یک برنامه‌ی سبک **⁦.NET 10 + Avalonia⁩** با طراحی مات معدنی مشابه پنل ⁦F-UI⁩ اجرا می‌شود. بدون نیاز به پایتون، بدون ⁦PyTorch⁩، بدون آپلود ابری و بدون حساب کاربری.
+همه‌چیز به‌صورت محلی روی رایانه‌ی خودتان با موتورهای بومی **⁦whisper.cpp⁩** (تشخیص گفتار)، **⁦Silero VAD⁩** (تشخیص بخش‌های گفتار) و **⁦llama.cpp + Tencent Hy-MT3⁩** (ترجمه) و در قالب یک برنامه‌ی سبک **⁦.NET 10 + Avalonia⁩** با طراحی مات معدنی مشابه پنل ⁦F-UI⁩ اجرا می‌شود. بدون نیاز به پایتون، بدون ⁦PyTorch⁩، بدون آپلود ابری و بدون حساب کاربری. *(بخشی از خانواده‌ی **AnodE** — نام پیشین: ⁦WhisperX Lite⁩.)*
 
-![WhisperX Lite](https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/ci-logs/screens/main-fa-light.png)
+![AnodE WhisperX](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-fa-light.png)
 
 <details>
 <summary>تصاویر بیشتر (حالت تیره، انگلیسی و ترکی)</summary>
 
-![English Light](https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/ci-logs/screens/main-en-light.png)
-![English Dark](https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/ci-logs/screens/main-en-dark.png)
-![Turkish Dark](https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/ci-logs/screens/main-tr-dark.png)
+![English Light](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-en-light.png)
+![English Dark](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-en-dark.png)
+![Turkish Dark](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-tr-dark.png)
 
 </details>
 
 **فهرست**
 
 - [قدردانی و مجوزها](#credits)
-- [تفاوت WhisperX Lite با WhisperX و whisper.cpp چیست؟](#comparison)
+- [تفاوت AnodE WhisperX با WhisperX و whisper.cpp چیست؟](#comparison)
 - [نصب](#install)
 - [نصب‌کننده چه می‌کند؟](#installer)
 - [کار با برنامه](#usage)
@@ -42,9 +42,9 @@
 
 ## قدردانی و مجوزها
 
-برنامه‌ی WhisperX Lite با [مجوز MIT](LICENSE) منتشر شده و روی شانه‌ی این پروژه‌های متن‌باز ساخته شده است:
+برنامه‌ی AnodE WhisperX با [مجوز MIT](LICENSE) منتشر شده و روی شانه‌ی این پروژه‌های متن‌باز ساخته شده است:
 
-| پروژه | سازنده | نقش در WhisperX Lite | مجوز |
+| پروژه | سازنده | نقش در AnodE WhisperX | مجوز |
 |---|---|---|---|
 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | ggml-org | موتور بومی ⁦C/C++⁩ تشخیص گفتار (⁦`whisper-cli`⁩، ⁦`parakeet-cli`⁩، ⁦`whisper-quantize`⁩ و ⁦VAD⁩) | MIT |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | ggml-org | سرور محلی ترجمه‌ی عصبی (⁦`llama-server`⁩ روی ⁦`127.0.0.1`⁩) | MIT |
@@ -62,31 +62,31 @@
 
 <a id="comparison"></a>
 
-## تفاوت WhisperX Lite با WhisperX و whisper.cpp چیست؟
+## تفاوت AnodE WhisperX با WhisperX و whisper.cpp چیست؟
 
 نسخه‌ی اصلی [WhisperX](https://github.com/m-bain/whisperX) یک خط لوله‌ی پژوهشی مبتنی بر پایتون است و [whisper.cpp](https://github.com/ggml-org/whisper.cpp) یک موتور سریع خط فرمانی با ⁦C++⁩؛ اما راه‌اندازی هر یک برای زیرنویس روزمره‌ی فارسی، انگلیسی و ترکی معمولاً با دردسر محیط‌های پایتون، ناسازگاری ⁦CUDA/cuDNN⁩، تبدیل دستی مدل‌های ⁦Hugging Face⁩ و ابزارهای جداگانه‌ی ترجمه و اصلاح کلمات همراه است.
 
-**برنامه‌ی ⁦WhisperX Lite⁩** کل این چرخه را به یک بسته‌ی یکپارچه‌ی آفلاین (دسکتاپ + خط فرمان) تبدیل کرده است:
+**برنامه‌ی ⁦AnodE WhisperX⁩** کل این چرخه را به یک بسته‌ی یکپارچه‌ی آفلاین (دسکتاپ + خط فرمان) تبدیل کرده است:
 
 ### ۱. بدون نیاز به پایتون، ⁦PyTorch⁩ یا نصب دستی ⁦CUDA⁩
 
 - نسخه‌ی اصلی ⁦Python WhisperX⁩ به پایتون، ⁦PyTorch⁩، ⁦`torchaudio`⁩، ⁦`faster-whisper`⁩ و کتابخانه‌های هم‌نسخه‌ی ⁦CUDA/cuDNN⁩ نیاز دارد (اغلب ۵ تا ۱۰ گیگابایت وابستگی شکننده).
-- برنامه‌ی WhisperX Lite یک **فایل اجرایی بومی و مستقل ⁦`.NET 10 + Avalonia`⁩** است همراه با یک نصب‌کننده‌ی ۱۱ مرحله‌ای (⁦`wxl-setup`⁩) که سخت‌افزارتان را بررسی می‌کند، دقیقاً باینری مناسب ⁦`whisper.cpp`⁩ و ⁦`llama.cpp`⁩ با شتاب‌دهنده‌ی گرافیکی سیستم شما (CUDA در ویندوز، Metal در اپل سیلیکون، Vulkan در لینوکس یا پردازنده) را دانلود و آزمایش می‌کند و هیچ وابستگی به پایتون ندارد.
+- برنامه‌ی AnodE WhisperX یک **فایل اجرایی بومی و مستقل ⁦`.NET 10 + Avalonia`⁩** است همراه با یک نصب‌کننده‌ی ۱۱ مرحله‌ای (⁦`anode-whisperx-setup`⁩) که سخت‌افزارتان را بررسی می‌کند، دقیقاً باینری مناسب ⁦`whisper.cpp`⁩ و ⁦`llama.cpp`⁩ با شتاب‌دهنده‌ی گرافیکی سیستم شما (CUDA در ویندوز، Metal در اپل سیلیکون، Vulkan در لینوکس یا پردازنده) را دانلود و آزمایش می‌کند و هیچ وابستگی به پایتون ندارد.
 
 ### ۲. رابط دسکتاپ بومی به سبک F-UI (در کنار خط فرمان کامل)
 
 - طراحی‌شده بر پایه‌ی زبان بصری مات معدنی [پنل آنود (AnodE Panel)](https://github.com/rahaanet2025/anode-panel) *(نام پیشین: F-UI)*: نوار کناری شناور و دسته‌بندی‌شده، کارت‌های ساده با حاشیه‌ی ظریف، برچسب‌های وضعیت، ۵ تم رنگی ملایم در حالت روشن و تیره (*Slate، Sage، Clay، Plum، Graphite*)، قلم‌های همراه **Inter** و **وزیرمتن**، و **چیدمان کامل راست‌به‌چپ (RTL) در فارسی** (به‌همراه انگلیسی و ترکی).
-- کشیدن و رها کردن ویدیو، صدا، فایل ⁦`.srt`⁩ یا کل پوشه در صف پس‌زمینه (بدون به خواب رفتن رایانه) — و هم‌زمان امکان خودکارسازی کامل از طریق خط فرمان با ⁦`wxl-setup transcribe`⁩، ⁦`fix`⁩ و ⁦`convert`⁩.
+- کشیدن و رها کردن ویدیو، صدا، فایل ⁦`.srt`⁩ یا کل پوشه در صف پس‌زمینه (بدون به خواب رفتن رایانه) — و هم‌زمان امکان خودکارسازی کامل از طریق خط فرمان با ⁦`anode-whisperx-setup transcribe`⁩، ⁦`fix`⁩ و ⁦`convert`⁩.
 
 ### ۳. مدل‌های برگزیده‌ی فارسی، انگلیسی و ترکی با تبدیل خودکار
 
 - به‌جای جستجوی دستی فایل‌های GGML یا نوشتن اسکریپت تبدیل پایتون، فهرست برگزیده‌ای از دقیق‌ترین مدل‌های تنظیم‌شده آماده است — از جمله **Persian givia turbo v6** (نرخ خطای ۶٫۹٪ روی FLEURS)، **Persian Gholizadeh turbo**، **English TheWhisper turbo**، **English Parakeet v3**، **Turkish TurkMedSTT large-v3** (نرخ خطای ۷٫۹٪) و **Turkish Whisper turbo**.
-- مبدل داخلی C# (⁦`wxl-setup convert`⁩) به‌طور خودکار مدل‌های Whisper از Hugging Face را به قالب GGML موتور ⁦`whisper.cpp`⁩ تبدیل و به ۸ بیتی (⁦`Q8_0`⁩) فشرده می‌کند تا مصرف دیسک و حافظه‌ی گرافیک نصف شود.
+- مبدل داخلی C# (⁦`anode-whisperx-setup convert`⁩) به‌طور خودکار مدل‌های Whisper از Hugging Face را به قالب GGML موتور ⁦`whisper.cpp`⁩ تبدیل و به ۸ بیتی (⁦`Q8_0`⁩) فشرده می‌کند تا مصرف دیسک و حافظه‌ی گرافیک نصف شود.
 
 ### ۴. ترجمه‌ی آفلاین داخلی به فارسی، انگلیسی و ترکی
 
 - گزینه‌ی داخلی ⁦`--task translate`⁩ در OpenAI Whisper فقط می‌تواند گفتار را *به انگلیسی* ترجمه کند.
-- برنامه‌ی ⁦WhisperX Lite⁩ موتور محلی **⁦llama.cpp + Tencent Hy-MT3 (7B / 1.8B)⁩** را صرفاً روی ⁦`127.0.0.1`⁩ اجرا می‌کند تا زیرنویس‌های ⁦`.srt`⁩ را با حفظ زمان‌بندی، شماره‌گذاری و خط‌بندی بین **فارسی، انگلیسی و ترکی** ترجمه کند.
+- برنامه‌ی ⁦AnodE WhisperX⁩ موتور محلی **⁦llama.cpp + Tencent Hy-MT3 (7B / 1.8B)⁩** را صرفاً روی ⁦`127.0.0.1`⁩ اجرا می‌کند تا زیرنویس‌های ⁦`.srt`⁩ را با حفظ زمان‌بندی، شماره‌گذاری و خط‌بندی بین **فارسی، انگلیسی و ترکی** ترجمه کند.
 
 ### ۵. تشخیص گفتار Silero VAD و فهرست کلمات اختصاصی شما
 
@@ -95,9 +95,9 @@
 
 ### جدول مقایسه‌ی سریع
 
-| بخش | Python WhisperX | موتور خام ⁦`whisper.cpp`⁩ | WhisperX Lite |
+| بخش | Python WhisperX | موتور خام ⁦`whisper.cpp`⁩ | AnodE WhisperX |
 |---|---|---|---|
-| **نصب و راه‌اندازی** | پایتون، ⁦PyTorch⁩، ⁦`faster-whisper`⁩ و ⁦CUDA/cuDNN⁩ | کامپایل دستی یا زیپ خط فرمان | نصب‌کننده‌ی تک‌خطی (⁦`wxl-setup`⁩) در ۱۱ مرحله‌ی توضیح‌داده‌شده با دانلود قابل‌ادامه |
+| **نصب و راه‌اندازی** | پایتون، ⁦PyTorch⁩، ⁦`faster-whisper`⁩ و ⁦CUDA/cuDNN⁩ | کامپایل دستی یا زیپ خط فرمان | نصب‌کننده‌ی تک‌خطی (⁦`anode-whisperx-setup`⁩) در ۱۱ مرحله‌ی توضیح‌داده‌شده با دانلود قابل‌ادامه |
 | **رابط کاربری** | فقط خط فرمان | فقط خط فرمان | **رابط دسکتاپ بومی به سبک ⁦F-UI⁩** (فارسی ⁦RTL⁩، انگلیسی و ترکی، روشن و تیره، ۵ رنگ) + خط فرمان کامل |
 | **شتاب‌دهنده‌ی گرافیکی** | انویدیا ⁦CUDA⁩ (از طریق ⁦PyTorch⁩) | تنظیم دستی پرچم‌های کامپایل | تشخیص خودکار **⁦CUDA⁩** (ویندوز)، **⁦Metal⁩** (اپل سیلیکون)، **⁦Vulkan⁩** (لینوکس) یا ⁦CPU⁩ |
 | **مدل‌های فارسی و ترکی** | دانلود دستی از ⁦Hugging Face⁩ | تبدیل دستی با پایتون به ⁦GGML⁩ | فهرست برگزیده (**⁦givia v6⁩**، **⁦TurkMedSTT⁩**، **⁦TheWhisper⁩**، **⁦Parakeet v3⁩**) + مبدل و فشرده‌ساز داخلی ⁦Q8⁩ |
@@ -118,7 +118,7 @@
 
 **روش اول: دانلود**
 
-1. از [آخرین نسخه](https://github.com/rahaanet2025/whisperx-lite/releases/latest) فایل ⁦`WhisperX-Lite-windows-x64.zip`⁩ را دانلود کنید (روی لپ‌تاپ‌های ARM فایل ⁦`WhisperX-Lite-windows-arm64.zip`⁩).
+1. از [آخرین نسخه](https://github.com/rahaanet2025/anode-whisperx/releases/latest) فایل ⁦`AnodE-WhisperX-windows-x64.zip`⁩ را دانلود کنید (روی لپ‌تاپ‌های ARM فایل ⁦`AnodE-WhisperX-windows-arm64.zip`⁩).
 2. روی فایل زیپ راست‌کلیک کرده و **Extract All…** را بزنید.
 3. در پوشه‌ی بازشده روی **⁦`Install.bat`⁩** دوبار کلیک کنید. اگر ویندوز پیام «Windows protected your PC» داد، روی **More info** و سپس **Run anyway** بزنید (برنامه با گواهی پولی امضا نشده است).
 
@@ -127,7 +127,7 @@
 </div>
 
 ```powershell
-irm https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.ps1 | iex
 ```
 
 <div dir="rtl">
@@ -139,14 +139,14 @@ irm https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/ge
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
 ```
 
 <div dir="rtl">
 
 **روش دوم: دانلود**
 
-1. از [آخرین نسخه](https://github.com/rahaanet2025/whisperx-lite/releases/latest) فایل ⁦`WhisperX-Lite-macos-arm64.tar.gz`⁩ (اپل سیلیکون: M1، M2، M3، M4…) یا ⁦`WhisperX-Lite-macos-x64.tar.gz`⁩ (مک اینتلی) را دانلود کنید.
+1. از [آخرین نسخه](https://github.com/rahaanet2025/anode-whisperx/releases/latest) فایل ⁦`AnodE-WhisperX-macos-arm64.tar.gz`⁩ (اپل سیلیکون: M1، M2، M3، M4…) یا ⁦`AnodE-WhisperX-macos-x64.tar.gz`⁩ (مک اینتلی) را دانلود کنید.
 2. با دوبار کلیک آن را باز کنید.
 3. در پوشه‌ی بازشده، **روی ⁦`Install.command`⁩ راست‌کلیک کنید، Open و دوباره Open را بزنید.** (بار اول دوبار کلیک ساده پذیرفته نمی‌شود، چون برنامه توسط اپل notarize نشده است.)
 
@@ -157,18 +157,18 @@ curl -fsSL https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/ins
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/whisperx-lite/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
 ```
 
 <div dir="rtl">
 
-یا فایل ⁦`WhisperX-Lite-linux-x64.tar.gz`⁩ (یا ⁦`WhisperX-Lite-linux-arm64.tar.gz`⁩) را دانلود کرده و اجرا کنید:
+یا فایل ⁦`AnodE-WhisperX-linux-x64.tar.gz`⁩ (یا ⁦`AnodE-WhisperX-linux-arm64.tar.gz`⁩) را دانلود کرده و اجرا کنید:
 
 </div>
 
 ```bash
-tar -xzf WhisperX-Lite-linux-x64.tar.gz
-cd WhisperX-Lite
+tar -xzf AnodE-WhisperX-linux-x64.tar.gz
+cd AnodE-WhisperX
 ./Install.sh
 ```
 
@@ -185,7 +185,7 @@ cd WhisperX-Lite
 </div>
 
 ```bash
-./wxl-setup install --dir ~/WhisperX-Lite --models 1,3,7 --yes
+./anode-whisperx-setup install --dir ~/AnodE-WhisperX --models 1,3,7 --yes
 ```
 
 <div dir="rtl">
@@ -297,13 +297,13 @@ wrong spelling | another wrong spelling => right text
 </div>
 
 ```text
-wxl-setup install    [--dir DIR] [--models 1,3,7] [--yes]
-wxl-setup transcribe [--model NAME] [--translate en,fa,tr] [--out DIR] [--cpu] [--no-fix] FILES...
-wxl-setup fix        FILE.srt...            # only apply the word list
-wxl-setup convert    HF_FOLDER OUT.bin      # Hugging Face Whisper -> whisper.cpp
-wxl-setup uninstall  [--all]
-wxl-setup selftest
-wxl-setup version
+anode-whisperx-setup install    [--dir DIR] [--models 1,3,7] [--yes]
+anode-whisperx-setup transcribe [--model NAME] [--translate en,fa,tr] [--out DIR] [--cpu] [--no-fix] FILES...
+anode-whisperx-setup fix        FILE.srt...            # only apply the word list
+anode-whisperx-setup convert    HF_FOLDER OUT.bin      # Hugging Face Whisper -> whisper.cpp
+anode-whisperx-setup uninstall  [--all]
+anode-whisperx-setup selftest
+anode-whisperx-setup version
 ```
 
 <div dir="rtl">
@@ -313,7 +313,7 @@ wxl-setup version
 </div>
 
 ```bash
-wxl-setup transcribe --model "Persian givia turbo" --translate en ~/Videos/*.mp4
+anode-whisperx-setup transcribe --model "Persian givia turbo" --translate en ~/Videos/*.mp4
 ```
 
 <div dir="rtl">
@@ -326,7 +326,7 @@ wxl-setup transcribe --model "Persian givia turbo" --translate en ~/Videos/*.mp4
 
 * **به‌روزرسانی:** نصب‌کننده‌ی نسخه‌ی جدیدتر را اجرا کنید (یا همان دستور یک‌خطی را دوباره). نصب فعلی شما را پیدا می‌کند و فقط بخش‌هایی را که تغییر کرده‌اند به‌روز می‌کند. تنظیمات، مدل‌ها و فهرست کلمات شما حفظ می‌شوند.
 * **افزودن مدل:** در برنامه روی **افزودن یا به‌روزرسانی مدل‌ها…** بزنید (نصب‌کننده را باز می‌کند).
-* **حذف برنامه:** دستور ⁦`wxl-setup uninstall`⁩ برنامه، موتورها و مدل‌ها را حذف می‌کند و تنظیمات و فهرست کلمات شما را نگه می‌دارد؛ ⁦`wxl-setup uninstall --all`⁩ آن‌ها را هم حذف می‌کند.
+* **حذف برنامه:** دستور ⁦`anode-whisperx-setup uninstall`⁩ برنامه، موتورها و مدل‌ها را حذف می‌کند و تنظیمات و فهرست کلمات شما را نگه می‌دارد؛ ⁦`anode-whisperx-setup uninstall --all`⁩ آن‌ها را هم حذف می‌کند.
 
 ---
 
@@ -336,8 +336,8 @@ wxl-setup transcribe --model "Persian givia turbo" --translate en ~/Videos/*.mp4
 
 | چه چیزی | ویندوز | مک | لینوکس |
 |---|---|---|---|
-| برنامه، موتورها، مدل‌ها | پوشه‌ی ⁦`%LOCALAPPDATA%\WhisperX-Lite`⁩ | پوشه‌ی ⁦`~/WhisperX-Lite`⁩ (خود برنامه در ⁦`~/Applications`⁩) | پوشه‌ی ⁦`~/.local/share/whisperx-lite`⁩ |
-| تنظیمات، فهرست کلمات | ⁦`%APPDATA%\WhisperX Lite`⁩ | ⁦`~/Library/Application Support/WhisperX Lite`⁩ | ⁦`~/.config/whisperx-lite`⁩ |
+| برنامه، موتورها، مدل‌ها | پوشه‌ی ⁦`%LOCALAPPDATA%\AnodE-WhisperX`⁩ | پوشه‌ی ⁦`~/AnodE-WhisperX`⁩ (خود برنامه در ⁦`~/Applications`⁩) | پوشه‌ی ⁦`~/.local/share/anode-whisperx`⁩ |
+| تنظیمات، فهرست کلمات | ⁦`%APPDATA%\AnodE WhisperX`⁩ | ⁦`~/Library/Application Support/AnodE WhisperX`⁩ | ⁦`~/.config/anode-whisperx`⁩ |
 
 موقع نصب می‌توانید پوشه‌ی دیگری انتخاب کنید. در ویندوز نام پوشه فقط باید حروف انگلیسی داشته باشد، چون موتور گفتار مسیرهای غیرانگلیسی را باز نمی‌کند.
 
@@ -363,10 +363,10 @@ wxl-setup transcribe --model "Persian givia turbo" --translate en ~/Videos/*.mp4
 </div>
 
 ```bash
-HF_ENDPOINT=https://hf-mirror.com ./wxl-setup install        # macOS / Linux
+HF_ENDPOINT=https://hf-mirror.com ./anode-whisperx-setup install        # macOS / Linux
 ```
 ```powershell
-$env:HF_ENDPOINT="https://hf-mirror.com"; .\wxl-setup.exe install   # Windows
+$env:HF_ENDPOINT="https://hf-mirror.com"; .\anode-whisperx-setup.exe install   # Windows
 ```
 
 <div dir="rtl">
@@ -382,12 +382,12 @@ $env:HF_ENDPOINT="https://hf-mirror.com"; .\wxl-setup.exe install   # Windows
 </div>
 
 ```bash
-xattr -dr com.apple.quarantine ~/Applications/"WhisperX Lite.app"
+xattr -dr com.apple.quarantine ~/Applications/"AnodE WhisperX.app"
 ```
 
 <div dir="rtl">
 
-**مشکل دیگر.** گزارش کار را باز کنید (دکمه‌ی فهرست در نوار بالا) یا ⁦`wxl-setup selftest`⁩ را اجرا کنید و نتیجه‌اش را در بخش Issues گزارش دهید.
+**مشکل دیگر.** گزارش کار را باز کنید (دکمه‌ی فهرست در نوار بالا) یا ⁦`anode-whisperx-setup selftest`⁩ را اجرا کنید و نتیجه‌اش را در بخش Issues گزارش دهید.
 
 ---
 
@@ -396,6 +396,14 @@ xattr -dr com.apple.quarantine ~/Applications/"WhisperX Lite.app"
 ## تاریخچه‌ی تغییرات
 
 در هر انتشار تازه، هم این فایل و هم [README.md](README.md) به‌روزرسانی می‌شوند؛ سیستم CI به‌طور خودکار وجود یادداشت نسخه در هر دو فایل را بررسی کرده و متن دوزبانه‌ی آن را در صفحه‌ی Release گیت‌هاب منتشر می‌کند.
+
+### نسخه‌ی 2.2.0 (⁦2026-12-27⁩)
+
+تغییر نام و بازآفرینی کامل برند از **⁦WhisperX Lite⁩** به **⁦AnodE WhisperX⁩** در مخزن ⁦`rahaanet2025/anode-whisperx`⁩ برای یکپارچگی کامل طراحی و نام‌گذاری در سراسر خانواده‌ی AnodE (**AnodE**، **AnodE Panel** و **AnodE WhisperX**).
+
+- **آیکون جدید ⁦AnodE WhisperX⁩ و نشان نوار کناری:** طراحی آیکون هماهنگ با **AnodE** و **AnodE Panel** (پس‌زمینه‌ی سرمه‌ای تیره با حرف «A» درخشان فیروزه‌ای-بنفش، قوس طلایی و دو خط زیرنویس در پایین)، ساخته‌شده به‌صورت خودکار در ⁦`tools/make_assets.py`⁩ (قالب‌های ⁦`.png`⁩، ⁦`.ico`⁩ و ⁦`.icns`⁩) و نمایش‌شده در آیکون پنجره و سرصفحه‌ی نوار کناری.
+- **تغییر نام کامل به ⁦AnodE WhisperX⁩:** تغییر نام مخزن (⁦`rahaanet2025/anode-whisperx`⁩)، فایل اجرایی دسکتاپ (⁦`AnodEWhisperX`⁩)، نصب‌کننده و ابزار خط فرمان (⁦`anode-whisperx-setup`⁩)، بسته‌ی مک (⁦`AnodE WhisperX.app`⁩)، میان‌برهای ویندوز (⁦`AnodE WhisperX.lnk`⁩)، فایل لینوکس (⁦`anode-whisperx.desktop`⁩) و بسته‌های انتشار (⁦`AnodE-WhisperX-*`⁩).
+- **ارتقای بی‌دردسر از ⁦WhisperX Lite⁩:** انتقال خودکار تنظیمات و فهرست کلمات شخصی از پوشه‌ی قبلی ⁦WhisperX Lite⁩ و شناسایی خودکار پوشه‌ی مدل‌های قبلی هنگام نصب تا کاربران قبلی بدون دانلود دوباره‌ی مدل‌ها در جا ارتقا یابند.
 
 ### نسخه‌ی 2.1.0 (⁦2026-12-26⁩)
 
@@ -441,7 +449,7 @@ python3 tools/make_assets.py          # vocabulary, icons and fonts (downloaded 
 python3 tools/changelog.py check      # verify README.md & README.fa.md changelogs and RTL tags
 dotnet publish src/Setup -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -o out
 dotnet publish src/App   -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -o out/app
-./out/wxl-setup selftest
+./out/anode-whisperx-setup selftest
 ```
 
 <div dir="rtl">
@@ -452,7 +460,7 @@ dotnet publish src/App   -c Release -r linux-x64 --self-contained -p:PublishSing
 |---|---|
 | ⁦`Directory.Build.props`⁩ | منبع واحد نسخه‌ی انتشار (⁦`<Version>`⁩) |
 | ⁦`src/Core`⁩ | خط پردازش موتور، زیرنویس، فهرست کلمات، مترجم محلی و مبدل مدل HF به GGML (بدون رابط کاربری) |
-| ⁦`src/Setup`⁩ | برنامه‌ی ⁦`wxl-setup`⁩: نصب‌کننده‌ی ۱۱ مرحله‌ای و ابزار خط فرمان |
+| ⁦`src/Setup`⁩ | برنامه‌ی ⁦`anode-whisperx-setup`⁩: نصب‌کننده‌ی ۱۱ مرحله‌ای و ابزار خط فرمان |
 | ⁦`src/App`⁩ | برنامه‌ی دسکتاپ چندسکویی به سبک F-UI (Avalonia) |
 | ⁦`tests/Screens`⁩ | رسم برنامه بدون صفحه‌نمایش برای تولید اسکرین‌شات‌های CI در حالت‌های روشن/تیره و سه‌زبانه |
 | ⁦`install/`⁩ | نصب‌کننده‌های یک‌خطی (⁦`get.ps1`⁩ و ⁦`get.sh`⁩) |

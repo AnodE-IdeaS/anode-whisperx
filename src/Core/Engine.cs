@@ -411,8 +411,8 @@ namespace WhisperLite
             string root = TempRoot;
             if (Platform.Windows && !Platform.IsAscii(root))
             {
-                root = Path.Combine(Path.GetTempPath(), "WhisperXLite");
-                if (!Platform.IsAscii(root)) root = Path.Combine(Path.GetPathRoot(AppDir), "WhisperXLite-temp");
+                root = Path.Combine(Path.GetTempPath(), "AnodEWhisperX");
+                if (!Platform.IsAscii(root)) root = Path.Combine(Path.GetPathRoot(AppDir), "AnodEWhisperX-temp");
             }
             string dir = Path.Combine(root, "job-" + DateTime.Now.ToString("HHmmss") + "-" + Guid.NewGuid().ToString("N").Substring(0, 6));
             Directory.CreateDirectory(dir);

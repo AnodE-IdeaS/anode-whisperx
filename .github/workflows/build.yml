@@ -84,8 +84,8 @@ jobs:
         if: matrix.test
         run: |
           set -o pipefail
-          ./out/setup/wxl-setup selftest 2>&1 | tee logs/selftest-${{ matrix.rid }}.log
-          ./out/setup/wxl-setup version 2>&1 | tee -a logs/selftest-${{ matrix.rid }}.log
+          ./out/setup/anode-whisperx-setup selftest 2>&1 | tee logs/selftest-${{ matrix.rid }}.log
+          ./out/setup/anode-whisperx-setup version 2>&1 | tee -a logs/selftest-${{ matrix.rid }}.log
 
       - name: Build paths in the programs (report)
         run: |
@@ -101,45 +101,45 @@ jobs:
       - name: Package
         run: |
           set -e
-          name="WhisperX-Lite-${{ matrix.pkg }}"
-          d="dist/WhisperX-Lite"
+          name="AnodE-WhisperX-${{ matrix.pkg }}"
+          d="dist/AnodE-WhisperX"
           mkdir -p "$d/app"
-          cp out/setup/wxl-setup* "$d/"
+          cp out/setup/anode-whisperx-setup* "$d/"
           cp README.md README.fa.md README.tr.md LICENSE "$d/"
           cp res/trading-words.example.txt res/icon.png "$d/"
           case "${{ matrix.rid }}" in
             win-*)
               cp out/app/* "$d/app/"
               cp res/launchers/Install.bat "$d/"
-              (cd dist && 7z a -tzip -mx=9 "../$name.zip" WhisperX-Lite > /dev/null)
+              (cd dist && 7z a -tzip -mx=9 "../$name.zip" AnodE-WhisperX > /dev/null)
               ;;
             osx-*)
-              b="$d/app/WhisperX Lite.app/Contents"
+              b="$d/app/AnodE WhisperX.app/Contents"
               mkdir -p "$b/MacOS" "$b/Resources"
               cp out/app/* "$b/MacOS/"
               cp res/icon.icns "$b/Resources/icon.icns"
               ver=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
               sed "s/@VERSION@/$ver/g" res/Info.plist > "$b/Info.plist"
-              chmod +x "$b/MacOS/WhisperXLite"
-              codesign --force --deep --sign - "$d/app/WhisperX Lite.app"
-              codesign --force --sign - "$d/wxl-setup"
+              chmod +x "$b/MacOS/AnodEWhisperX"
+              codesign --force --deep --sign - "$d/app/AnodE WhisperX.app"
+              codesign --force --sign - "$d/anode-whisperx-setup"
               cp res/launchers/Install.command "$d/"
-              chmod +x "$d/wxl-setup" "$d/Install.command"
-              tar -czf "$name.tar.gz" -C dist WhisperX-Lite
+              chmod +x "$d/anode-whisperx-setup" "$d/Install.command"
+              tar -czf "$name.tar.gz" -C dist AnodE-WhisperX
               ;;
             linux-*)
               cp out/app/* "$d/app/"
               cp res/launchers/Install.sh "$d/"
-              chmod +x "$d/wxl-setup" "$d/Install.sh" "$d/app/WhisperXLite"
-              tar -czf "$name.tar.gz" -C dist WhisperX-Lite
+              chmod +x "$d/anode-whisperx-setup" "$d/Install.sh" "$d/app/AnodEWhisperX"
+              tar -czf "$name.tar.gz" -C dist AnodE-WhisperX
               ;;
           esac
-          ls -la WhisperX-Lite-*
+          ls -la AnodE-WhisperX-*
 
       - uses: actions/upload-artifact@v5
         with:
           name: pkg-${{ matrix.pkg }}
-          path: WhisperX-Lite-*
+          path: AnodE-WhisperX-*
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -193,14 +193,14 @@ jobs:
           tag="v$ver"
           python3 tools/changelog.py release-notes --version "$ver" --out release-notes.md
           mkdir -p dist
-          cp got/pkg-*/WhisperX-Lite-* dist/ 2>/dev/null || true
-          ls dist/WhisperX-Lite-* > /dev/null 2>&1 || { echo "no packages"; exit 0; }
+          cp got/pkg-*/AnodE-WhisperX-* dist/ 2>/dev/null || true
+          ls dist/AnodE-WhisperX-* > /dev/null 2>&1 || { echo "no packages"; exit 0; }
           ls -la dist
           if gh release view "$tag" > /dev/null 2>&1; then
-            gh release edit "$tag" --title "WhisperX Lite $ver" --notes-file release-notes.md
+            gh release edit "$tag" --title "AnodE WhisperX $ver" --notes-file release-notes.md
             # keep the checksums of packages built earlier, replace those built now
             gh release download "$tag" -p SHA256SUMS.txt -D old > /dev/null 2>&1 || true
-            (cd dist && sha256sum WhisperX-Lite-* > ../new.txt)
+            (cd dist && sha256sum AnodE-WhisperX-* > ../new.txt)
             touch old.txt
             [ -s old/SHA256SUMS.txt ] && grep -v -F -f <(awk '{print $2}' new.txt) old/SHA256SUMS.txt > old.txt || true
             cat old.txt new.txt | sort -k2 > dist/SHA256SUMS.txt
@@ -215,12 +215,12 @@ jobs:
               return 1
             }
             ok=1
-            for f in dist/WhisperX-Lite-*; do up "$f" || ok=0; done
+            for f in dist/AnodE-WhisperX-*; do up "$f" || ok=0; done
             up dist/SHA256SUMS.txt || ok=0
             [ "$ok" = 1 ]
           else
-            (cd dist && sha256sum WhisperX-Lite-* > SHA256SUMS.txt)
-            gh release create "$tag" dist/* --target "$GITHUB_SHA" --latest --title "WhisperX Lite $ver" --notes-file release-notes.md
+            (cd dist && sha256sum AnodE-WhisperX-* > SHA256SUMS.txt)
+            gh release create "$tag" dist/* --target "$GITHUB_SHA" --latest --title "AnodE WhisperX $ver" --notes-file release-notes.md
           fi
 
       - name: Results to the ci-logs branch

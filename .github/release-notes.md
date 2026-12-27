@@ -6,15 +6,15 @@
 
 | System | File |
 |---|---|
-| Windows (most PCs) | `WhisperX-Lite-windows-x64.zip` |
-| Windows on ARM | `WhisperX-Lite-windows-arm64.zip` |
-| Mac with Apple Silicon (M1–M4) | `WhisperX-Lite-macos-arm64.tar.gz` |
-| Mac with Intel | `WhisperX-Lite-macos-x64.tar.gz` |
-| Linux (most PCs) | `WhisperX-Lite-linux-x64.tar.gz` |
-| Linux on ARM | `WhisperX-Lite-linux-arm64.tar.gz` |
+| Windows (most PCs) | `AnodE-WhisperX-windows-x64.zip` |
+| Windows on ARM | `AnodE-WhisperX-windows-arm64.zip` |
+| Mac with Apple Silicon (M1–M4) | `AnodE-WhisperX-macos-arm64.tar.gz` |
+| Mac with Intel | `AnodE-WhisperX-macos-x64.tar.gz` |
+| Linux (most PCs) | `AnodE-WhisperX-linux-x64.tar.gz` |
+| Linux on ARM | `AnodE-WhisperX-linux-arm64.tar.gz` |
 
 The installer downloads the engines and models it needs and explains every step.
-An existing installation is updated in place: settings, models, and your word list are kept.
+An existing **AnodE WhisperX** or **WhisperX Lite** installation is upgraded in place: settings, models, and your word list are kept automatically.
 
 `SHA256SUMS.txt` lists the checksums of the downloads. Full instructions and changelog:
-[English](https://github.com/rahaanet2025/whisperx-lite/blob/main/README.md) · [فارسی](https://github.com/rahaanet2025/whisperx-lite/blob/main/README.fa.md) · [Türkçe](https://github.com/rahaanet2025/whisperx-lite/blob/main/README.tr.md)
+[English](https://github.com/rahaanet2025/anode-whisperx/blob/main/README.md) · [فارسی](https://github.com/rahaanet2025/anode-whisperx/blob/main/README.fa.md) · [Türkçe](https://github.com/rahaanet2025/anode-whisperx/blob/main/README.tr.md)

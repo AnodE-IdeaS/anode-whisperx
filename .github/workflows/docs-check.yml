@@ -40,7 +40,7 @@ jobs:
           tag="v${ver}"
           if gh release view "$tag" >/dev/null 2>&1; then
             python3 tools/changelog.py release-notes --version "$ver" --out release-notes.md
-            gh release edit "$tag" --title "WhisperX Lite ${ver}" --notes-file release-notes.md
+            gh release edit "$tag" --title "AnodE WhisperX ${ver}" --notes-file release-notes.md
           else
             echo "No existing release for $tag yet; will be created by the build workflow."
           fi

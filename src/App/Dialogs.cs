@@ -15,7 +15,7 @@ namespace WhisperLite.App
             bool result = false;
             var w = new Window
             {
-                Title = "WhisperX Lite",
+                Title = "AnodE WhisperX",
                 SizeToContent = SizeToContent.WidthAndHeight,
                 CanResize = false,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,

@@ -17,6 +17,7 @@ namespace WhisperLite
 
         public Settings(string appDir)
         {
+            Platform.MigrateLegacyConfig();
             Path = System.IO.Path.Combine(Platform.ConfigDir, "settings.ini");
             string old = System.IO.Path.Combine(appDir, "settings.ini");
             try
@@ -74,7 +75,7 @@ namespace WhisperLite
             try
             {
                 Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path));
-                var sb = new StringBuilder("# WhisperX Lite settings\n");
+                var sb = new StringBuilder("# AnodE WhisperX settings\n");
                 foreach (var kv in values) sb.Append(kv.Key).Append('=').Append(kv.Value).Append('\n');
                 string tmp = Path + ".tmp";
                 File.WriteAllText(tmp, sb.ToString(), new UTF8Encoding(false));

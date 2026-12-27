@@ -40,7 +40,7 @@ namespace WhisperLite.App
 
         public override void Initialize()
         {
-            Name = "WhisperX Lite";
+            Name = "AnodE WhisperX";
 
             lightPalette.RegionColor = Color.Parse("#F1F2EF");
             darkPalette.RegionColor = Color.Parse("#1F2124");

@@ -41,7 +41,8 @@ namespace WhisperLite.Setup
 
         public int Run()
         {
-            Con.Banner("WhisperX Lite - installer", "Subtitles for Persian, English and Turkish videos, with translation. All on this computer.");
+            Platform.MigrateLegacyConfig();
+            Con.Banner("AnodE WhisperX - installer", "Subtitles for Persian, English and Turkish videos, with translation. All on this computer.");
             Con.Explain(
                 "This installer puts the app, its engines and the speech and translation models together in one folder. " +
                 "It downloads them from GitHub (the engines), Hugging Face (the models) and an ffmpeg build site. " +
@@ -89,10 +90,10 @@ namespace WhisperLite.Setup
         {
             Con.Step("Choosing the folder",
                 "Everything goes in one folder: the app, the engines and the models (they need 2 to 15 GB). " +
-                "Pick a drive with enough free space. If WhisperX Lite is already installed, use the same folder: " +
+                "Pick a drive with enough free space. If AnodE WhisperX (or WhisperX Lite) is already installed, use the same folder: " +
                 "your models and settings are kept and only what is new is added.");
             var found = new List<string>();
-            foreach (var d in new[] { RecordedDir(), @"E:\WhisperX-Lite", Platform.DefaultInstallDir })
+            foreach (var d in new[] { RecordedDir(), @"E:\AnodE-WhisperX", @"E:\WhisperX-Lite", Platform.DefaultInstallDir, Platform.LegacyDefaultInstallDir })
                 if (!string.IsNullOrEmpty(d) && Directory.Exists(Path.Combine(d, "models")) && !found.Contains(d)) found.Add(d);
             if (found.Count > 0) Con.Good("Found an existing installation: " + string.Join(", ", found));
             string def = found.FirstOrDefault() ?? Platform.DefaultInstallDir;
@@ -101,7 +102,7 @@ namespace WhisperLite.Setup
             if (dir == "~" || dir.StartsWith("~/")) dir = Platform.Home + dir.Substring(1);
             dir = Path.GetFullPath(dir);
             if (Platform.Windows && !Platform.IsAscii(dir))
-                Con.Fail("Please use a folder name with only English letters (for example C:\\WhisperX-Lite): the speech engine cannot open other names on Windows.");
+                Con.Fail("Please use a folder name with only English letters (for example C:\\AnodE-WhisperX): the speech engine cannot open other names on Windows.");
             appDir = dir;
             engineDir = Path.Combine(appDir, "engine");
             llamaDir = Path.Combine(engineDir, "llama");
@@ -459,7 +460,7 @@ namespace WhisperLite.Setup
         void InstallApp()
         {
             Con.Step("The app",
-                "Copies WhisperX Lite into the folder and adds it to the " +
+                "Copies AnodE WhisperX into the folder and adds it to the " +
                 (Platform.Windows ? "Start menu and the desktop." : Platform.Mac ? "Applications folder." : "applications menu."));
             string src = Path.Combine(package, "app");
             if (!Directory.Exists(src) && SameDir(package, appDir))
@@ -467,14 +468,14 @@ namespace WhisperLite.Setup
                 // started from the installed copy (the app's "Add models" button): the app is already here
                 Con.Good("Already installed; only the models and parts above were checked.");
                 Directory.CreateDirectory(Platform.ConfigDir);
-                File.WriteAllText(InstallRecord, "# where WhisperX Lite is installed\ndir=" + appDir + "\n");
+                File.WriteAllText(InstallRecord, "# where AnodE WhisperX is installed\ndir=" + appDir + "\n");
                 NewSettings();
                 return;
             }
             if (!Directory.Exists(src)) Con.Fail("The 'app' folder is missing next to the installer. Unpack the whole download and run it from there.");
-            foreach (var p in Process.GetProcessesByName("WhisperXLite"))
+            foreach (var p in Process.GetProcessesByName("AnodEWhisperX").Concat(Process.GetProcessesByName("WhisperXLite")))
             {
-                Con.Warn("WhisperX Lite is open: close it so it can be updated.");
+                Con.Warn("AnodE WhisperX is open: close it so it can be updated.");
                 Con.Ask("Press Enter when it is closed.", "");
                 break;
             }
@@ -484,18 +485,18 @@ namespace WhisperLite.Setup
                 if (bundle == null) Con.Fail("The app bundle is missing from the download.");
                 string apps = Path.Combine(Platform.Home, "Applications");
                 Directory.CreateDirectory(apps);
-                string dst = Path.Combine(apps, "WhisperX Lite.app");
+                string dst = Path.Combine(apps, "AnodE WhisperX.app");
                 if (Directory.Exists(dst)) Directory.Delete(dst, true);
                 CopyTree(bundle, dst);
                 foreach (var f in Directory.GetFiles(Path.Combine(dst, "Contents", "MacOS"))) Archive.MakeExecutable(f);
                 // downloaded files are marked "from the internet"; ours are known
                 Platform.Capture("xattr", "-dr com.apple.quarantine \"" + dst + "\"");
-                Con.Good("WhisperX Lite is in your Applications folder (" + dst + ").");
+                Con.Good("AnodE WhisperX is in your Applications folder (" + dst + ").");
             }
             else
             {
                 CopyTree(src, appDir);
-                Archive.MakeExecutable(Path.Combine(appDir, "WhisperXLite"));
+                Archive.MakeExecutable(Path.Combine(appDir, "AnodEWhisperX"));
             }
             // the installer itself stays with the app, for adding models later
             string self = Environment.ProcessPath;
@@ -509,7 +510,7 @@ namespace WhisperLite.Setup
             if (File.Exists(Path.Combine(package, "icon.png"))) File.Copy(Path.Combine(package, "icon.png"), Path.Combine(appDir, "icon.png"), true);
 
             Directory.CreateDirectory(Platform.ConfigDir);
-            File.WriteAllText(InstallRecord, "# where WhisperX Lite is installed\ndir=" + appDir + "\n");
+            File.WriteAllText(InstallRecord, "# where AnodE WhisperX is installed\ndir=" + appDir + "\n");
             NewSettings();
             Shortcuts();
             if (Platform.Windows) Unblock();
@@ -553,20 +554,20 @@ namespace WhisperLite.Setup
         {
             if (Platform.Windows)
             {
-                string exe = Path.Combine(appDir, "WhisperXLite.exe");
+                string exe = Path.Combine(appDir, "AnodEWhisperX.exe");
                 var script = new StringBuilder("$ws = New-Object -ComObject WScript.Shell\n");
                 foreach (var folder in new[] { Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
                                                Environment.GetFolderPath(Environment.SpecialFolder.Programs) })
                 {
-                    string lnk = Path.Combine(folder, "WhisperX Lite.lnk").Replace("'", "''");
+                    string lnk = Path.Combine(folder, "AnodE WhisperX.lnk").Replace("'", "''");
                     script.Append("$l = $ws.CreateShortcut('" + lnk + "'); $l.TargetPath = '" + exe.Replace("'", "''") +
                                   "'; $l.WorkingDirectory = '" + appDir.Replace("'", "''") + "'; $l.IconLocation = '" + exe.Replace("'", "''") +
-                                  ",0'; $l.Description = 'Subtitles for videos'; $l.Save()\n");
+                                  ",0'; $l.Description = 'AnodE WhisperX — Offline subtitles for videos'; $l.Save()\n");
                 }
                 string ps1 = Path.Combine(downloads, "shortcuts.ps1");
                 File.WriteAllText(ps1, script.ToString(), new UTF8Encoding(true));
                 if (Platform.Capture("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File \"" + ps1 + "\"") != null)
-                    Con.Good("Shortcut 'WhisperX Lite' is on the desktop and in the Start menu. You can drop videos onto it.");
+                    Con.Good("Shortcut 'AnodE WhisperX' is on the desktop and in the Start menu. You can drop videos onto it.");
                 else Con.Warn("Could not create the shortcuts. Start the app from " + exe);
             }
             else if (Platform.Linux)
@@ -574,13 +575,13 @@ namespace WhisperLite.Setup
                 string apps = Path.Combine(Environment.GetEnvironmentVariable("XDG_DATA_HOME") is string x && x.Length > 0 ? x
                                            : Path.Combine(Platform.Home, ".local", "share"), "applications");
                 Directory.CreateDirectory(apps);
-                string exe = Path.Combine(appDir, "WhisperXLite");
-                File.WriteAllText(Path.Combine(apps, "whisperx-lite.desktop"),
-                    "[Desktop Entry]\nType=Application\nName=WhisperX Lite\nComment=Subtitles for videos\n" +
+                string exe = Path.Combine(appDir, "AnodEWhisperX");
+                File.WriteAllText(Path.Combine(apps, "anode-whisperx.desktop"),
+                    "[Desktop Entry]\nType=Application\nName=AnodE WhisperX\nComment=Offline subtitles for videos\n" +
                     "Exec=\"" + exe + "\" %F\nIcon=" + Path.Combine(appDir, "icon.png") + "\nTerminal=false\n" +
                     "Categories=AudioVideo;Video;\nMimeType=video/mp4;video/x-matroska;video/quicktime;video/webm;audio/mpeg;audio/x-wav;\n");
                 Platform.Capture("update-desktop-database", "\"" + apps + "\"");
-                Con.Good("WhisperX Lite is in your applications menu.");
+                Con.Good("AnodE WhisperX is in your applications menu.");
             }
         }
 
@@ -823,7 +824,7 @@ namespace WhisperLite.Setup
             Con.Banner("Done.", "Models: " + string.Join(", ", installed.Select(m => m.Name)));
             Con.Info("Program folder:  " + appDir);
             Con.Info("Your settings:   " + Platform.ConfigDir);
-            Con.Info("Start it from:   " + (Platform.Windows ? "the desktop or the Start menu" : Platform.Mac ? "Applications > WhisperX Lite" : "the applications menu"));
+            Con.Info("Start it from:   " + (Platform.Windows ? "the desktop or the Start menu" : Platform.Mac ? "Applications > AnodE WhisperX" : "the applications menu"));
             if (Con.Warnings.Count > 0)
             {
                 Console.WriteLine();
@@ -834,18 +835,18 @@ namespace WhisperLite.Setup
             {
                 Console.WriteLine();
                 Con.Info("The old Python version is still in: " + string.Join(", ", oldPythonRoots));
-                Con.Info("Once you are happy with WhisperX Lite you can delete that folder to free several GB.");
+                Con.Info("Once you are happy with AnodE WhisperX you can delete that folder to free several GB.");
             }
             Console.WriteLine();
-            if (!Con.Quiet && Con.YesNo("Open WhisperX Lite now?", true)) Launch();
+            if (!Con.Quiet && Con.YesNo("Open AnodE WhisperX now?", true)) Launch();
         }
 
         void Launch()
         {
             try
             {
-                if (Platform.Mac) Process.Start(new ProcessStartInfo("open", "-a \"WhisperX Lite\"") { UseShellExecute = false });
-                else Process.Start(new ProcessStartInfo(Path.Combine(appDir, Platform.Exe("WhisperXLite"))) { UseShellExecute = Platform.Windows, WorkingDirectory = appDir });
+                if (Platform.Mac) Process.Start(new ProcessStartInfo("open", "-a \"AnodE WhisperX\"") { UseShellExecute = false });
+                else Process.Start(new ProcessStartInfo(Path.Combine(appDir, Platform.Exe("AnodEWhisperX"))) { UseShellExecute = Platform.Windows, WorkingDirectory = appDir });
             }
             catch (Exception e) { Con.Info("Could not open it (" + e.Message + ")."); }
         }

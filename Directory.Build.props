@@ -1,9 +1,9 @@
 <Project>
   <PropertyGroup>
-    <Version>2.1.0</Version>
-    <Company>WhisperX Lite</Company>
-    <Product>WhisperX Lite</Product>
-    <Copyright>WhisperX Lite contributors</Copyright>
+    <Version>2.2.0</Version>
+    <Company>AnodE IdeaS</Company>
+    <Product>AnodE WhisperX</Product>
+    <Copyright>AnodE IdeaS contributors</Copyright>
     <Deterministic>true</Deterministic>
     <InvariantGlobalization>false</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

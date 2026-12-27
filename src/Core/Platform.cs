@@ -29,18 +29,57 @@ namespace WhisperLite
             get
             {
                 string dir;
-                if (Windows) dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WhisperX Lite");
-                else if (Mac) dir = Path.Combine(Home, "Library", "Application Support", "WhisperX Lite");
+                if (Windows) dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AnodE WhisperX");
+                else if (Mac) dir = Path.Combine(Home, "Library", "Application Support", "AnodE WhisperX");
                 else
                 {
                     string xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
-                    dir = Path.Combine(string.IsNullOrEmpty(xdg) ? Path.Combine(Home, ".config") : xdg, "whisperx-lite");
+                    dir = Path.Combine(string.IsNullOrEmpty(xdg) ? Path.Combine(Home, ".config") : xdg, "anode-whisperx");
                 }
                 return dir;
             }
         }
 
+        // Previous name (WhisperX Lite): migrated automatically so users keep settings & word list.
+        public static string LegacyConfigDir
+        {
+            get
+            {
+                if (Windows) return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WhisperX Lite");
+                if (Mac) return Path.Combine(Home, "Library", "Application Support", "WhisperX Lite");
+                string xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
+                return Path.Combine(string.IsNullOrEmpty(xdg) ? Path.Combine(Home, ".config") : xdg, "whisperx-lite");
+            }
+        }
+
+        public static void MigrateLegacyConfig()
+        {
+            try
+            {
+                string cur = ConfigDir, old = LegacyConfigDir;
+                if (Directory.Exists(cur) || !Directory.Exists(old)) return;
+                Directory.CreateDirectory(cur);
+                foreach (var f in Directory.GetFiles(old))
+                {
+                    string dst = Path.Combine(cur, Path.GetFileName(f));
+                    if (!File.Exists(dst)) File.Copy(f, dst);
+                }
+            }
+            catch { }
+        }
+
         public static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+        public static string LegacyDefaultInstallDir
+        {
+            get
+            {
+                if (Windows) return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WhisperX-Lite");
+                if (Mac) return Path.Combine(Home, "WhisperX-Lite");
+                string data = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+                return Path.Combine(string.IsNullOrEmpty(data) ? Path.Combine(Home, ".local", "share") : data, "whisperx-lite");
+            }
+        }
 
         public static string DefaultInstallDir
         {
@@ -48,14 +87,13 @@ namespace WhisperLite
             {
                 if (Windows)
                 {
-                    // the earlier versions defaulted to E:\ when there is one; keep that so an
-                    // existing install is found
+                    if (Directory.Exists(@"E:\") && Directory.Exists(@"E:\AnodE-WhisperX")) return @"E:\AnodE-WhisperX";
                     if (Directory.Exists(@"E:\") && Directory.Exists(@"E:\WhisperX-Lite")) return @"E:\WhisperX-Lite";
-                    return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WhisperX-Lite");
+                    return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AnodE-WhisperX");
                 }
-                if (Mac) return Path.Combine(Home, "WhisperX-Lite");
+                if (Mac) return Path.Combine(Home, "AnodE-WhisperX");
                 string data = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
-                return Path.Combine(string.IsNullOrEmpty(data) ? Path.Combine(Home, ".local", "share") : data, "whisperx-lite");
+                return Path.Combine(string.IsNullOrEmpty(data) ? Path.Combine(Home, ".local", "share") : data, "anode-whisperx");
             }
         }
 
@@ -116,7 +154,7 @@ namespace WhisperLite
                 if (GetShortPathNameW(path, sb, sb.Capacity) > 0 && IsAscii(sb.ToString())) return sb.ToString();
             }
             catch { }
-            throw new Exception("The program folder has non-English letters in its path. Install it in a folder like C:\\WhisperX-Lite.");
+            throw new Exception("The program folder has non-English letters in its path. Install it in a folder like C:\\AnodE-WhisperX.");
         }
 
         // ---------------------------------------------------------------- staying awake
@@ -139,7 +177,7 @@ namespace WhisperLite
                 {
                     if (on && caffeinate == null && File.Exists("/usr/bin/systemd-inhibit"))
                         caffeinate = Process.Start(new ProcessStartInfo("systemd-inhibit",
-                            "--what=sleep:idle --who=\"WhisperX Lite\" --why=\"Making subtitles\" --mode=block sleep infinity")
+                            "--what=sleep:idle --who=\"AnodE WhisperX\" --why=\"Making subtitles\" --mode=block sleep infinity")
                             { UseShellExecute = false, CreateNoWindow = true });
                     else if (!on && caffeinate != null) { try { caffeinate.Kill(true); } catch { } caffeinate = null; }
                 }
