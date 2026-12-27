@@ -20,6 +20,7 @@ import io
 import os
 import struct
 import sys
+import time
 import urllib.request
 import zipfile
 
@@ -29,9 +30,21 @@ OPENAI = "https://raw.githubusercontent.com/openai/whisper/main/whisper/assets/"
 VOCAB_SHA256 = "ac24a4a8e5028dbbbbf943a9341b57b2b736ba006540bc862b4861809bb39268"
 
 
+def _urlopen_retry(url, tries=5):
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read()
+        except Exception as exc:
+            if attempt == tries:
+                raise
+            wait = 2 * attempt
+            print(f"retry {attempt}/{tries} for {url} after error: {exc} (sleeping {wait}s)", flush=True)
+            time.sleep(wait)
+
+
 def fetch(name):
-    with urllib.request.urlopen(OPENAI + name, timeout=60) as r:
-        return r.read()
+    return _urlopen_retry(OPENAI + name)
 
 
 def npy_float32(data):
@@ -260,14 +273,12 @@ def make_fonts():
         path = os.path.join(out, name)
         if os.path.exists(path) and os.path.getsize(path) > 50000:
             continue
-        with urllib.request.urlopen(VAZIRMATN + "fonts/ttf/" + name, timeout=60) as r:
-            data = r.read()
+        data = _urlopen_retry(VAZIRMATN + "fonts/ttf/" + name)
         if data[:4] not in (b"\x00\x01\x00\x00", b"OTTO", b"true"):
             raise SystemExit(name + " is not a font file")
         with open(path, "wb") as f:
             f.write(data)
-    with urllib.request.urlopen(VAZIRMATN + "OFL.txt", timeout=60) as r:
-        open(os.path.join(out, "Vazirmatn-OFL.txt"), "wb").write(r.read())
+    open(os.path.join(out, "Vazirmatn-OFL.txt"), "wb").write(_urlopen_retry(VAZIRMATN + "OFL.txt"))
     print("fonts: Vazirmatn")
 
 

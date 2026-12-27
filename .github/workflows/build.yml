@@ -33,11 +33,13 @@ jobs:
         run: python tools/changelog.py check
       - name: Make generated assets (vocabulary, icons, fonts)
         run: |
+          set -o pipefail
           pip install pillow
           python tools/make_assets.py 2>&1 | tee assets.log
       - uses: actions/upload-artifact@v5
         with:
           name: res
+          if-no-files-found: error
           path: |
             res/vocab_mel128.bin
             res/icon.png
