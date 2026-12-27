@@ -67,7 +67,7 @@ The original [WhisperX](https://github.com/m-bain/whisperX) is a powerful Python
 
 ### 2. F-UI-styled native desktop app (plus full CLI)
 
-- Designed around [F-UI](https://github.com/rahaanet2025/f-ui)'s mineral matte visual system: floating grouped sidebar, hairline-bordered cards, pill status chips, 5 muted light/dark accent themes (*Slate, Sage, Clay, Plum, Graphite*), bundled **Inter** and **Vazirmatn** fonts, and native **RTL layout in Persian** (plus English and Turkish).
+- Designed around [AnodE Panel](https://github.com/rahaanet2025/anode-panel)'s *(formerly F-UI)* mineral matte visual system: floating grouped sidebar, hairline-bordered cards, pill status chips, 5 muted light/dark accent themes (*Slate, Sage, Clay, Plum, Graphite*), bundled **Inter** and **Vazirmatn** fonts, and native **RTL layout in Persian** (plus English and Turkish).
 - Drag and drop videos, audio, `.srt` files, or entire folders into a background queue that keeps your computer awake while processing — or automate everything headlessly with `wxl-setup transcribe`, `fix`, and `convert`.
 
 ### 3. Curated Persian, English & Turkish models with automatic conversion
