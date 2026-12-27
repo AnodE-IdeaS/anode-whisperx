@@ -17,4 +17,4 @@ The installer downloads the engines and models it needs and explains every step.
 An existing **AnodE WhisperX** or **WhisperX Lite** installation is upgraded in place: settings, models, and your word list are kept automatically.
 
 `SHA256SUMS.txt` lists the checksums of the downloads. Full instructions and changelog:
-[English](https://github.com/rahaanet2025/anode-whisperx/blob/main/README.md) · [فارسی](https://github.com/rahaanet2025/anode-whisperx/blob/main/README.fa.md) · [Türkçe](https://github.com/rahaanet2025/anode-whisperx/blob/main/README.tr.md)
+[English](https://github.com/AnodE-IdeaS/anode-whisperx/blob/main/README.md) · [فارسی](https://github.com/AnodE-IdeaS/anode-whisperx/blob/main/README.fa.md) · [Türkçe](https://github.com/AnodE-IdeaS/anode-whisperx/blob/main/README.tr.md)

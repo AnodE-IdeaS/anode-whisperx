@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AnodE WhisperX — one-line installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 #
 # What it does, step by step (nothing else):
 #   1. works out your system (macOS or Linux, Intel/AMD or ARM);
@@ -11,7 +11,7 @@
 # Nothing is sent anywhere; no administrator password is needed.
 set -euo pipefail
 
-REPO="rahaanet2025/anode-whisperx"
+REPO="AnodE-IdeaS/anode-whisperx"
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 

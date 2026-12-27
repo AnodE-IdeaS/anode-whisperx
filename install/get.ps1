@@ -1,6 +1,6 @@
 ﻿# AnodE WhisperX — one-line installer for Windows (PowerShell).
 #
-#   irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.ps1 | iex
+#   irm https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.ps1 | iex
 #
 # What it does, step by step (nothing else):
 #   1. works out your Windows type (x64 or ARM64);
@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # the progress bar makes Invoke-WebRequest very slow
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = 'rahaanet2025/anode-whisperx'
+$repo = 'AnodE-IdeaS/anode-whisperx'
 function Say($t) { Write-Host "==> $t" -ForegroundColor Cyan }
 
 $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') { 'arm64' } else { 'x64' }

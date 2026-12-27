@@ -8,14 +8,14 @@
 
 همه‌چیز به‌صورت محلی روی رایانه‌ی خودتان با موتورهای بومی **⁦whisper.cpp⁩** (تشخیص گفتار)، **⁦Silero VAD⁩** (تشخیص بخش‌های گفتار) و **⁦llama.cpp + Tencent Hy-MT3⁩** (ترجمه) و در قالب یک برنامه‌ی سبک **⁦.NET 10 + Avalonia⁩** با طراحی مات معدنی مشابه پنل ⁦F-UI⁩ اجرا می‌شود. بدون نیاز به پایتون، بدون ⁦PyTorch⁩، بدون آپلود ابری و بدون حساب کاربری. *(بخشی از خانواده‌ی **AnodE** — نام پیشین: ⁦WhisperX Lite⁩.)*
 
-![AnodE WhisperX](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-fa-light.png)
+![AnodE WhisperX](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-fa-light.png)
 
 <details>
 <summary>تصاویر بیشتر (حالت تیره، انگلیسی و ترکی)</summary>
 
-![English Light](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-en-light.png)
-![English Dark](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-en-dark.png)
-![Turkish Dark](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-tr-dark.png)
+![English Light](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-en-light.png)
+![English Dark](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-en-dark.png)
+![Turkish Dark](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-tr-dark.png)
 
 </details>
 
@@ -75,7 +75,7 @@
 
 ### ۲. رابط دسکتاپ بومی به سبک F-UI (در کنار خط فرمان کامل)
 
-- طراحی‌شده بر پایه‌ی زبان بصری مات معدنی [پنل آنود (AnodE Panel)](https://github.com/rahaanet2025/anode-panel) *(نام پیشین: F-UI)*: نوار کناری شناور و دسته‌بندی‌شده، کارت‌های ساده با حاشیه‌ی ظریف، برچسب‌های وضعیت، ۵ تم رنگی ملایم در حالت روشن و تیره (*Slate، Sage، Clay، Plum، Graphite*)، قلم‌های همراه **Inter** و **وزیرمتن**، و **چیدمان کامل راست‌به‌چپ (RTL) در فارسی** (به‌همراه انگلیسی و ترکی).
+- طراحی‌شده بر پایه‌ی زبان بصری مات معدنی [پنل آنود (AnodE Panel)](https://github.com/AnodE-IdeaS/anode-panel) *(نام پیشین: F-UI)*: نوار کناری شناور و دسته‌بندی‌شده، کارت‌های ساده با حاشیه‌ی ظریف، برچسب‌های وضعیت، ۵ تم رنگی ملایم در حالت روشن و تیره (*Slate، Sage، Clay، Plum، Graphite*)، قلم‌های همراه **Inter** و **وزیرمتن**، و **چیدمان کامل راست‌به‌چپ (RTL) در فارسی** (به‌همراه انگلیسی و ترکی).
 - کشیدن و رها کردن ویدیو، صدا، فایل ⁦`.srt`⁩ یا کل پوشه در صف پس‌زمینه (بدون به خواب رفتن رایانه) — و هم‌زمان امکان خودکارسازی کامل از طریق خط فرمان با ⁦`anode-whisperx-setup transcribe`⁩، ⁦`fix`⁩ و ⁦`convert`⁩.
 
 ### ۳. مدل‌های برگزیده‌ی فارسی، انگلیسی و ترکی با تبدیل خودکار
@@ -118,7 +118,7 @@
 
 **روش اول: دانلود**
 
-1. از [آخرین نسخه](https://github.com/rahaanet2025/anode-whisperx/releases/latest) فایل ⁦`AnodE-WhisperX-windows-x64.zip`⁩ را دانلود کنید (روی لپ‌تاپ‌های ARM فایل ⁦`AnodE-WhisperX-windows-arm64.zip`⁩).
+1. از [آخرین نسخه](https://github.com/AnodE-IdeaS/anode-whisperx/releases/latest) فایل ⁦`AnodE-WhisperX-windows-x64.zip`⁩ را دانلود کنید (روی لپ‌تاپ‌های ARM فایل ⁦`AnodE-WhisperX-windows-arm64.zip`⁩).
 2. روی فایل زیپ راست‌کلیک کرده و **Extract All…** را بزنید.
 3. در پوشه‌ی بازشده روی **⁦`Install.bat`⁩** دوبار کلیک کنید. اگر ویندوز پیام «Windows protected your PC» داد، روی **More info** و سپس **Run anyway** بزنید (برنامه با گواهی پولی امضا نشده است).
 
@@ -127,7 +127,7 @@
 </div>
 
 ```powershell
-irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.ps1 | iex
 ```
 
 <div dir="rtl">
@@ -139,14 +139,14 @@ irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/g
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 ```
 
 <div dir="rtl">
 
 **روش دوم: دانلود**
 
-1. از [آخرین نسخه](https://github.com/rahaanet2025/anode-whisperx/releases/latest) فایل ⁦`AnodE-WhisperX-macos-arm64.tar.gz`⁩ (اپل سیلیکون: M1، M2، M3، M4…) یا ⁦`AnodE-WhisperX-macos-x64.tar.gz`⁩ (مک اینتلی) را دانلود کنید.
+1. از [آخرین نسخه](https://github.com/AnodE-IdeaS/anode-whisperx/releases/latest) فایل ⁦`AnodE-WhisperX-macos-arm64.tar.gz`⁩ (اپل سیلیکون: M1، M2، M3، M4…) یا ⁦`AnodE-WhisperX-macos-x64.tar.gz`⁩ (مک اینتلی) را دانلود کنید.
 2. با دوبار کلیک آن را باز کنید.
 3. در پوشه‌ی بازشده، **روی ⁦`Install.command`⁩ راست‌کلیک کنید، Open و دوباره Open را بزنید.** (بار اول دوبار کلیک ساده پذیرفته نمی‌شود، چون برنامه توسط اپل notarize نشده است.)
 
@@ -157,7 +157,7 @@ curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/in
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 ```
 
 <div dir="rtl">
@@ -399,10 +399,10 @@ xattr -dr com.apple.quarantine ~/Applications/"AnodE WhisperX.app"
 
 ### نسخه‌ی 2.2.0 (⁦2026-12-27⁩)
 
-تغییر نام و بازآفرینی کامل برند از **⁦WhisperX Lite⁩** به **⁦AnodE WhisperX⁩** در مخزن ⁦`rahaanet2025/anode-whisperx`⁩ برای یکپارچگی کامل طراحی و نام‌گذاری در سراسر خانواده‌ی AnodE (**AnodE**، **AnodE Panel** و **AnodE WhisperX**).
+تغییر نام و بازآفرینی کامل برند از **⁦WhisperX Lite⁩** به **⁦AnodE WhisperX⁩** در مخزن ⁦`AnodE-IdeaS/anode-whisperx`⁩ برای یکپارچگی کامل طراحی و نام‌گذاری در سراسر خانواده‌ی AnodE (**AnodE**، **AnodE Panel** و **AnodE WhisperX**).
 
 - **آیکون جدید ⁦AnodE WhisperX⁩ و نشان نوار کناری:** طراحی آیکون هماهنگ با **AnodE** و **AnodE Panel** (پس‌زمینه‌ی سرمه‌ای تیره با حرف «A» درخشان فیروزه‌ای-بنفش، قوس طلایی و دو خط زیرنویس در پایین)، ساخته‌شده به‌صورت خودکار در ⁦`tools/make_assets.py`⁩ (قالب‌های ⁦`.png`⁩، ⁦`.ico`⁩ و ⁦`.icns`⁩) و نمایش‌شده در آیکون پنجره و سرصفحه‌ی نوار کناری.
-- **تغییر نام کامل به ⁦AnodE WhisperX⁩:** تغییر نام مخزن (⁦`rahaanet2025/anode-whisperx`⁩)، فایل اجرایی دسکتاپ (⁦`AnodEWhisperX`⁩)، نصب‌کننده و ابزار خط فرمان (⁦`anode-whisperx-setup`⁩)، بسته‌ی مک (⁦`AnodE WhisperX.app`⁩)، میان‌برهای ویندوز (⁦`AnodE WhisperX.lnk`⁩)، فایل لینوکس (⁦`anode-whisperx.desktop`⁩) و بسته‌های انتشار (⁦`AnodE-WhisperX-*`⁩).
+- **تغییر نام کامل به ⁦AnodE WhisperX⁩:** تغییر نام مخزن (⁦`AnodE-IdeaS/anode-whisperx`⁩)، فایل اجرایی دسکتاپ (⁦`AnodEWhisperX`⁩)، نصب‌کننده و ابزار خط فرمان (⁦`anode-whisperx-setup`⁩)، بسته‌ی مک (⁦`AnodE WhisperX.app`⁩)، میان‌برهای ویندوز (⁦`AnodE WhisperX.lnk`⁩)، فایل لینوکس (⁦`anode-whisperx.desktop`⁩) و بسته‌های انتشار (⁦`AnodE-WhisperX-*`⁩).
 - **ارتقای بی‌دردسر از ⁦WhisperX Lite⁩:** انتقال خودکار تنظیمات و فهرست کلمات شخصی از پوشه‌ی قبلی ⁦WhisperX Lite⁩ و شناسایی خودکار پوشه‌ی مدل‌های قبلی هنگام نصب تا کاربران قبلی بدون دانلود دوباره‌ی مدل‌ها در جا ارتقا یابند.
 
 ### نسخه‌ی 2.1.0 (⁦2026-12-26⁩)

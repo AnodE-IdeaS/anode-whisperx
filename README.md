@@ -6,14 +6,14 @@
 
 Everything runs locally on your own computer using native **whisper.cpp** (speech recognition), **Silero VAD** (speech detection), and **llama.cpp + Tencent Hy-MT3** (translation), wrapped in a lightweight **.NET 10 + Avalonia** desktop app styled with F-UI's mineral matte interface. No Python, no PyTorch, no cloud uploads, and no accounts. *(Part of the **AnodE** family — formerly named WhisperX Lite.)*
 
-![AnodE WhisperX](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-en-light.png)
+![AnodE WhisperX](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-en-light.png)
 
 <details>
 <summary>More screenshots (dark, Persian RTL, Turkish)</summary>
 
-![Dark](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-en-dark.png)
-![Persian](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-fa-light.png)
-![Turkish](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-tr-dark.png)
+![Dark](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-en-dark.png)
+![Persian](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-fa-light.png)
+![Turkish](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-tr-dark.png)
 
 </details>
 
@@ -67,7 +67,7 @@ The original [WhisperX](https://github.com/m-bain/whisperX) is a powerful Python
 
 ### 2. F-UI-styled native desktop app (plus full CLI)
 
-- Designed around [AnodE Panel](https://github.com/rahaanet2025/anode-panel)'s *(formerly F-UI)* mineral matte visual system: floating grouped sidebar, hairline-bordered cards, pill status chips, 5 muted light/dark accent themes (*Slate, Sage, Clay, Plum, Graphite*), bundled **Inter** and **Vazirmatn** fonts, and native **RTL layout in Persian** (plus English and Turkish).
+- Designed around [AnodE Panel](https://github.com/AnodE-IdeaS/anode-panel)'s *(formerly F-UI)* mineral matte visual system: floating grouped sidebar, hairline-bordered cards, pill status chips, 5 muted light/dark accent themes (*Slate, Sage, Clay, Plum, Graphite*), bundled **Inter** and **Vazirmatn** fonts, and native **RTL layout in Persian** (plus English and Turkish).
 - Drag and drop videos, audio, `.srt` files, or entire folders into a background queue that keeps your computer awake while processing — or automate everything headlessly with `anode-whisperx-setup transcribe`, `fix`, and `convert`.
 
 ### 3. Curated Persian, English & Turkish models with automatic conversion
@@ -108,14 +108,14 @@ You need about **10 GB** of free disk space for the recommended models (less if 
 
 **Option A — download:**
 
-1. Open the [latest release](https://github.com/rahaanet2025/anode-whisperx/releases/latest) and download `AnodE-WhisperX-windows-x64.zip` (or `-windows-arm64.zip` on an ARM laptop).
+1. Open the [latest release](https://github.com/AnodE-IdeaS/anode-whisperx/releases/latest) and download `AnodE-WhisperX-windows-x64.zip` (or `-windows-arm64.zip` on an ARM laptop).
 2. Right-click the zip → **Extract All…**
 3. Open the extracted folder and double-click **`Install.bat`**. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway** (the program is not signed with a paid certificate).
 
 **Option B — one line in PowerShell:**
 
 ```powershell
-irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.ps1 | iex
 ```
 
 ### macOS (12 Monterey or newer, Apple Silicon or Intel)
@@ -123,12 +123,12 @@ irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/g
 **Option A — one line in Terminal (easiest):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 ```
 
 **Option B — download:**
 
-1. Download `AnodE-WhisperX-macos-arm64.tar.gz` (Apple Silicon: M1, M2, M3, M4…) or `AnodE-WhisperX-macos-x64.tar.gz` (Intel Mac) from the [latest release](https://github.com/rahaanet2025/anode-whisperx/releases/latest).
+1. Download `AnodE-WhisperX-macos-arm64.tar.gz` (Apple Silicon: M1, M2, M3, M4…) or `AnodE-WhisperX-macos-x64.tar.gz` (Intel Mac) from the [latest release](https://github.com/AnodE-IdeaS/anode-whisperx/releases/latest).
 2. Double-click it to unpack.
 3. In the unpacked folder, **right-click `Install.command` → Open → Open**. (A plain double-click is refused the first time because the app is not notarised by Apple.)
 
@@ -137,7 +137,7 @@ The app is placed in your **Applications** folder.
 ### Linux (x64 or ARM64; glibc 2.35+, e.g. Ubuntu 22.04, Debian 12, Fedora 36 or newer)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 ```
 
 Or download `AnodE-WhisperX-linux-x64.tar.gz` / `-linux-arm64.tar.gz`, then:
@@ -328,10 +328,10 @@ Every release updates both this file and [README.fa.md](README.fa.md); CI automa
 
 ### v2.2.0 (2026-12-27)
 
-Full rebrand from **WhisperX Lite** to **AnodE WhisperX** (`rahaanet2025/anode-whisperx`) for a unified visual and naming language across the entire AnodE suite (**AnodE**, **AnodE Panel**, and **AnodE WhisperX**).
+Full rebrand from **WhisperX Lite** to **AnodE WhisperX** (`AnodE-IdeaS/anode-whisperx`) for a unified visual and naming language across the entire AnodE suite (**AnodE**, **AnodE Panel**, and **AnodE WhisperX**).
 
 - **New AnodE WhisperX app icon & sidebar badge:** designed a cohesive icon matching **AnodE** and **AnodE Panel** (deep midnight navy squircle with glowing cyan-to-violet `"A"` monogram, warm gold orbital swoosh, and crisp subtitle accent bars at the base), generated programmatically by `tools/make_assets.py` (`.png`, `.ico`, `.icns`) and displayed in the app window icon and sidebar brand header.
-- **Complete rebrand to AnodE WhisperX:** renamed the repository (`rahaanet2025/anode-whisperx`), desktop binary (`AnodEWhisperX`), installer/CLI (`anode-whisperx-setup`), macOS bundle (`AnodE WhisperX.app`, `io.github.anode-whisperx`), Windows shortcuts (`AnodE WhisperX.lnk`), Linux `.desktop` entry (`anode-whisperx.desktop`), and release archives (`AnodE-WhisperX-<os>-<arch>`).
+- **Complete rebrand to AnodE WhisperX:** renamed the repository (`AnodE-IdeaS/anode-whisperx`), desktop binary (`AnodEWhisperX`), installer/CLI (`anode-whisperx-setup`), macOS bundle (`AnodE WhisperX.app`, `io.github.anode-whisperx`), Windows shortcuts (`AnodE WhisperX.lnk`), Linux `.desktop` entry (`anode-whisperx.desktop`), and release archives (`AnodE-WhisperX-<os>-<arch>`).
 - **Seamless upgrade from WhisperX Lite:** automatically migrates settings and your custom word list from the legacy `WhisperX Lite` config folder and detects existing `WhisperX-Lite` model folders during install so existing users upgrade in place without re-downloading models.
 
 ### v2.1.0 (2026-12-26)

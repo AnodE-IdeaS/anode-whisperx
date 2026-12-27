@@ -15,7 +15,7 @@ altyazılar alın — isterseniz diğer iki dile çevirisiyle birlikte.
   Mac’te Apple Silicon (Metal), Linux’ta Vulkan — yoksa işlemciyi.
 * **Windows, macOS ve Linux**, Intel/AMD ve ARM.
 
-![AnodE WhisperX](https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/ci-logs/screens/main-tr-dark.png)
+![AnodE WhisperX](https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/ci-logs/screens/main-tr-dark.png)
 
 ---
 
@@ -45,7 +45,7 @@ daha az) ve kurulum sırasında internet bağlantısı gerekir.
 
 **Seçenek A — indirme:**
 
-1. [Son sürümü](https://github.com/rahaanet2025/anode-whisperx/releases/latest) açın ve
+1. [Son sürümü](https://github.com/AnodE-IdeaS/anode-whisperx/releases/latest) açın ve
    `AnodE-WhisperX-windows-x64.zip` dosyasını indirin (ARM dizüstü bilgisayarda `-windows-arm64.zip`).
 2. Zip dosyasına sağ tıklayın → **Tümünü Ayıkla…**
 3. Açılan klasörde **`Install.bat`** dosyasına çift tıklayın. Windows *“Windows
@@ -55,7 +55,7 @@ daha az) ve kurulum sırasında internet bağlantısı gerekir.
 **Seçenek B — PowerShell’de tek satır:**
 
 ```powershell
-irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.ps1 | iex
 ```
 
 ### macOS (12 Monterey veya daha yeni, Apple Silicon veya Intel)
@@ -63,12 +63,12 @@ irm https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/g
 **Seçenek A — Terminal’de tek satır (en kolayı):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 ```
 
 **Seçenek B — indirme:**
 
-1. [Son sürümden](https://github.com/rahaanet2025/anode-whisperx/releases/latest)
+1. [Son sürümden](https://github.com/AnodE-IdeaS/anode-whisperx/releases/latest)
    `AnodE-WhisperX-macos-arm64.tar.gz` (Apple Silicon: M1, M2, M3, M4…) veya
    `AnodE-WhisperX-macos-x64.tar.gz` (Intel Mac) dosyasını indirin.
 2. Açmak için çift tıklayın.
@@ -80,7 +80,7 @@ Uygulama **Uygulamalar** (Applications) klasörüne yerleştirilir.
 ### Linux (x64 veya ARM64; glibc 2.35+, ör. Ubuntu 22.04, Debian 12, Fedora 36 veya daha yeni)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahaanet2025/anode-whisperx/main/install/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnodE-IdeaS/anode-whisperx/main/install/get.sh | bash
 ```
 
 Ya da `AnodE-WhisperX-linux-x64.tar.gz` / `-linux-arm64.tar.gz` dosyasını indirin ve:
