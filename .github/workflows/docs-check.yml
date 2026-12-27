@@ -1,0 +1,46 @@
+name: Docs and Changelog Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'README.fa.md'
+      - 'Directory.Build.props'
+      - '.github/release-notes.md'
+      - 'tools/changelog.py'
+      - '.github/workflows/docs-check.yml'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'README.fa.md'
+      - 'Directory.Build.props'
+      - '.github/release-notes.md'
+      - 'tools/changelog.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify English & Persian changelogs and RTL/LTR tags
+        run: python3 tools/changelog.py check
+      - name: Sync existing GitHub release notes on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ver="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)"
+          tag="v${ver}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            python3 tools/changelog.py release-notes --version "$ver" --out release-notes.md
+            gh release edit "$tag" --title "WhisperX Lite ${ver}" --notes-file release-notes.md
+          else
+            echo "No existing release for $tag yet; will be created by the build workflow."
+          fi

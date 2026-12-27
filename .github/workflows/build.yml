@@ -6,7 +6,7 @@ name: build
 on:
   push:
     branches: [main]
-    paths-ignore: [".github/workflows/engines.yml"]
+    paths-ignore: [".github/workflows/engines.yml", "**.md"]
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
+      - name: Verify changelogs
+        run: python tools/changelog.py check
       - name: Make generated assets (vocabulary, icons, fonts)
         run: |
           pip install pillow
@@ -189,11 +191,13 @@ jobs:
           set -x
           ver=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
           tag="v$ver"
+          python3 tools/changelog.py release-notes --version "$ver" --out release-notes.md
           mkdir -p dist
           cp got/pkg-*/WhisperX-Lite-* dist/ 2>/dev/null || true
           ls dist/WhisperX-Lite-* > /dev/null 2>&1 || { echo "no packages"; exit 0; }
           ls -la dist
           if gh release view "$tag" > /dev/null 2>&1; then
+            gh release edit "$tag" --title "WhisperX Lite $ver" --notes-file release-notes.md
             # keep the checksums of packages built earlier, replace those built now
             gh release download "$tag" -p SHA256SUMS.txt -D old > /dev/null 2>&1 || true
             (cd dist && sha256sum WhisperX-Lite-* > ../new.txt)
@@ -216,7 +220,7 @@ jobs:
             [ "$ok" = 1 ]
           else
             (cd dist && sha256sum WhisperX-Lite-* > SHA256SUMS.txt)
-            gh release create "$tag" dist/* --target "$GITHUB_SHA" --latest --title "WhisperX Lite $ver" --notes-file .github/release-notes.md
+            gh release create "$tag" dist/* --target "$GITHUB_SHA" --latest --title "WhisperX Lite $ver" --notes-file release-notes.md
           fi
 
       - name: Results to the ci-logs branch
