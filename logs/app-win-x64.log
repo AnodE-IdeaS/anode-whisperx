@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored D:\a\anode-whisperx\anode-whisperx\src\App\App.csproj (in 8.2 sec).
+  1 of 2 projects are up-to-date for restore.
+  Core -> D:\a\anode-whisperx\anode-whisperx\src\Core\bin\Release\net10.0\WhisperLite.Core.dll
+  App -> D:\a\anode-whisperx\anode-whisperx\src\App\bin\Release\net10.0\win-x64\AnodEWhisperX.dll
+  App -> D:\a\anode-whisperx\anode-whisperx\out\app\

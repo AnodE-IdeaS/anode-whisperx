@@ -1,0 +1,6 @@
+/home/runner/work/anode-whisperx/anode-whisperx/tests/Screens/Program.cs(67,29): warning CS0618: 'Bitmap.Save(string, int?)' is obsolete: 'Use the overload accepting BitmapEncoderOptions instead.' [/home/runner/work/anode-whisperx/anode-whisperx/tests/Screens/Screens.csproj]
+saved main-en-light
+saved main-en-dark
+saved main-fa-light
+saved main-tr-dark
+saved empty-en-light

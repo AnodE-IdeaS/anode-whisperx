@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored /Users/runner/work/anode-whisperx/anode-whisperx/src/App/App.csproj (in 6.59 sec).
+  1 of 2 projects are up-to-date for restore.
+  Core -> /Users/runner/work/anode-whisperx/anode-whisperx/src/Core/bin/Release/net10.0/WhisperLite.Core.dll
+  App -> /Users/runner/work/anode-whisperx/anode-whisperx/src/App/bin/Release/net10.0/osx-arm64/AnodEWhisperX.dll
+  App -> /Users/runner/work/anode-whisperx/anode-whisperx/out/app/

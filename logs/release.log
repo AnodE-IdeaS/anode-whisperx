@@ -1,0 +1,76 @@
+++ sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props
++ ver=2.2.0
++ tag=v2.2.0
++ python3 tools/changelog.py release-notes --version 2.2.0 --out release-notes.md
+Wrote release notes for v2.2.0 to release-notes.md
++ mkdir -p dist
++ cp got/pkg-linux-arm64/AnodE-WhisperX-linux-arm64.tar.gz got/pkg-linux-x64/AnodE-WhisperX-linux-x64.tar.gz got/pkg-macos-arm64/AnodE-WhisperX-macos-arm64.tar.gz got/pkg-macos-x64/AnodE-WhisperX-macos-x64.tar.gz got/pkg-windows-arm64/AnodE-WhisperX-windows-arm64.zip got/pkg-windows-x64/AnodE-WhisperX-windows-x64.zip dist/
++ ls dist/AnodE-WhisperX-linux-arm64.tar.gz dist/AnodE-WhisperX-linux-x64.tar.gz dist/AnodE-WhisperX-macos-arm64.tar.gz dist/AnodE-WhisperX-macos-x64.tar.gz dist/AnodE-WhisperX-windows-arm64.zip dist/AnodE-WhisperX-windows-x64.zip
++ ls -la dist
+total 490648
+drwxr-xr-x  2 runner runner      4096 Dec 27 08:58 .
+drwxr-xr-x 12 runner runner      4096 Dec 27 08:58 ..
+-rw-r--r--  1 runner runner  71642721 Dec 27 08:58 AnodE-WhisperX-linux-arm64.tar.gz
+-rw-r--r--  1 runner runner  75601419 Dec 27 08:58 AnodE-WhisperX-linux-x64.tar.gz
+-rw-r--r--  1 runner runner  74594329 Dec 27 08:58 AnodE-WhisperX-macos-arm64.tar.gz
+-rw-r--r--  1 runner runner  79052872 Dec 27 08:58 AnodE-WhisperX-macos-x64.tar.gz
+-rw-r--r--  1 runner runner  98941397 Dec 27 08:58 AnodE-WhisperX-windows-arm64.zip
+-rw-r--r--  1 runner runner 102570131 Dec 27 08:58 AnodE-WhisperX-windows-x64.zip
++ gh release view v2.2.0
++ gh release edit v2.2.0 --title 'AnodE WhisperX 2.2.0' --notes-file release-notes.md
+https://github.com/AnodE-IdeaS/anode-whisperx/releases/tag/v2.2.0
++ gh release download v2.2.0 -p SHA256SUMS.txt -D old
++ cd dist
++ sha256sum AnodE-WhisperX-linux-arm64.tar.gz AnodE-WhisperX-linux-x64.tar.gz AnodE-WhisperX-macos-arm64.tar.gz AnodE-WhisperX-macos-x64.tar.gz AnodE-WhisperX-windows-arm64.zip AnodE-WhisperX-windows-x64.zip
++ touch old.txt
++ '[' -s old/SHA256SUMS.txt ']'
++ grep -v -F -f /dev/fd/63 old/SHA256SUMS.txt
+++ awk '{print $2}' new.txt
++ true
++ cat old.txt new.txt
++ sort -k2
++ wc -c dist/SHA256SUMS.txt
+592 dist/SHA256SUMS.txt
++ cat dist/SHA256SUMS.txt
+f89f32d2a75c36095f3dad4dccc346d994b24aa776e23cf95f6c706cdf9be32f  AnodE-WhisperX-linux-arm64.tar.gz
+2a94684d2ae98068c38706cf6c66c69626818ce458f8bed37ecad67fdbd81e08  AnodE-WhisperX-linux-x64.tar.gz
+b7e07e2c4a2edfd96bb4dd27d525cbc78bb5ad6234d26a3bfb0348d1b9279aee  AnodE-WhisperX-macos-arm64.tar.gz
+d973bac36d0c40f49266d2d78aeb92dd350dc915b97ca2aa2c1912fa39e4e16b  AnodE-WhisperX-macos-x64.tar.gz
+6686780087d77624021951d47609f08cc25b7abb088e3799a3aeb2a1c0df71cb  AnodE-WhisperX-windows-arm64.zip
+861929f8c3c82884d76dfb8f69feb4aaf6b298c00fcd318b4dc037156b41ea3f  AnodE-WhisperX-windows-x64.zip
++ ok=1
++ for f in dist/AnodE-WhisperX-*
++ up dist/AnodE-WhisperX-linux-arm64.tar.gz
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/AnodE-WhisperX-linux-arm64.tar.gz --clobber
++ return 0
++ for f in dist/AnodE-WhisperX-*
++ up dist/AnodE-WhisperX-linux-x64.tar.gz
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/AnodE-WhisperX-linux-x64.tar.gz --clobber
++ return 0
++ for f in dist/AnodE-WhisperX-*
++ up dist/AnodE-WhisperX-macos-arm64.tar.gz
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/AnodE-WhisperX-macos-arm64.tar.gz --clobber
++ return 0
++ for f in dist/AnodE-WhisperX-*
++ up dist/AnodE-WhisperX-macos-x64.tar.gz
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/AnodE-WhisperX-macos-x64.tar.gz --clobber
++ return 0
++ for f in dist/AnodE-WhisperX-*
++ up dist/AnodE-WhisperX-windows-arm64.zip
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/AnodE-WhisperX-windows-arm64.zip --clobber
++ return 0
++ for f in dist/AnodE-WhisperX-*
++ up dist/AnodE-WhisperX-windows-x64.zip
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/AnodE-WhisperX-windows-x64.zip --clobber
++ return 0
++ up dist/SHA256SUMS.txt
++ for i in 1 2 3 4
++ gh release upload v2.2.0 dist/SHA256SUMS.txt --clobber
++ return 0
++ '[' 1 = 1 ']'
