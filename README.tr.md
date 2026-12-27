@@ -1,6 +1,6 @@
 # AnodE WhisperX
 
-[English](README.md) · [فارسی](README.fa.md) · **Türkçe**
+[English](README.md) · [فارسی](README.fa.md) · **Türkçe** · [Telegram](https://t.me/AnodE_IdeaS)
 
 Videolarınız için altyazı, kendi bilgisayarınızda. Videoları veya ses dosyalarını
 pencereye bırakın, **Başlat**’a basın ve Farsça, İngilizce ya da Türkçe `.srt`
