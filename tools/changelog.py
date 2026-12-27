@@ -12,6 +12,7 @@ import argparse
 import pathlib
 import re
 import sys
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROPS = ROOT / "Directory.Build.props"
@@ -48,13 +49,31 @@ def extract_section(text: str, heading_pattern: str) -> str | None:
     return "\n".join(lines[start:end]).strip()
 
 
+def _has_persian(s: str) -> bool:
+    return any(unicodedata.bidirectional(c) == "AL" for c in s)
+
+
+def _first_strong_bidi(s: str) -> tuple[str | None, str]:
+    s = re.sub(r"^[\s>#*\-0-9.]+", "", s)
+    s = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", s)
+    s = s.replace("**", "").replace("*", "").replace("`", "")
+    # Skip FSI..PDI isolated runs just as HTML dir="auto" does
+    s = re.sub(r"\u2066[^\u2069]*\u2069", "", s)
+    for ch in s:
+        b = unicodedata.bidirectional(ch)
+        if b in ("L", "R", "AL"):
+            return b, ch
+    return None, ""
+
+
 def check_rtl_structure(fa_text: str) -> list[str]:
     errors: list[str] = []
-    if '<a href="README.md">English</a>' not in fa_text:
+    if '<a href="README.md">' not in fa_text:
         errors.append("README.fa.md is missing the top link to README.md")
 
     depth = 0
     in_fence = False
+    prev_blank = True
     for lineno, raw in enumerate(fa_text.splitlines(), start=1):
         s = raw.strip()
         if s.startswith("```"):
@@ -66,6 +85,7 @@ def check_rtl_structure(fa_text: str) -> list[str]:
                 in_fence = True
             else:
                 in_fence = False
+            prev_blank = True
             continue
         if in_fence:
             continue
@@ -76,6 +96,46 @@ def check_rtl_structure(fa_text: str) -> list[str]:
         if depth < 0:
             errors.append(f"README.fa.md:{lineno}: unmatched </div>")
             depth = 0
+
+        if not s or s.startswith("<") or s.startswith("![") or s == "---":
+            prev_blank = True
+            continue
+
+        # GitHub injects dir="auto" on every <p>, <li>, <h*>, <td>.
+        # Ensure every Persian block / list item / heading / table cell begins with an RTL strong character!
+        if s.startswith("|"):
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            for ci, cell in enumerate(cells):
+                if _has_persian(cell):
+                    b, ch = _first_strong_bidi(cell)
+                    if b == "L":
+                        errors.append(
+                            f"README.fa.md:{lineno} (table cell {ci + 1}): Persian cell starts with LTR char {ch!r}; start with a Persian word so GitHub dir=\"auto\" renders RTL"
+                        )
+            prev_blank = False
+        else:
+            is_new_block = prev_blank or bool(re.match(r"^(#{1,6}\s|[-*+]\s|\d+\.\s|>\s)", s))
+            if is_new_block and _has_persian(s):
+                b, ch = _first_strong_bidi(s)
+                if b == "L":
+                    errors.append(
+                        f"README.fa.md:{lineno}: Persian block starts with LTR char {ch!r}; start with a Persian word so GitHub dir=\"auto\" renders RTL"
+                    )
+            prev_blank = False
+
+        # Ensure tricky inline LTR operators (.NET, C/C++, llama.cpp + Hy-MT3, اینتل/AMD) are isolated with FSI/PDI
+        cleaned = re.sub(r"\u2066[^\u2069]*\u2069", "", raw)
+        cleaned = re.sub(r"\]\([^\)]+\)", "]()", cleaned)
+        for m in re.finditer(
+            r"(?<!\w)(\.[A-Za-z][A-Za-z0-9_.-]*)|([A-Za-z0-9.]+\s*\+\s*[A-Za-z0-9.]+)|([A-Za-z0-9]+/[A-Za-z0-9+.-]+)|([\u0600-\u06FF]/[A-Za-z]+)|([A-Za-z]+/[\u0600-\u06FF])",
+            cleaned,
+        ):
+            tok = m.group(0)
+            if "http" in tok:
+                continue
+            errors.append(
+                f"README.fa.md:{lineno}: un-isolated LTR token {tok!r}; wrap in Unicode FSI/PDI (⁦...⁩) to prevent bidi scrambling"
+            )
 
     if in_fence:
         errors.append("README.fa.md: unclosed fenced code block")
